@@ -2,6 +2,9 @@
   <h2 class="dialog-title">{{ 'CUPPING_SESSIONS.FILTER_TITLE' | translate }}</h2>
 
   <div class="filters-grid">
+    <mat-form-field appearance="outline"><mat-label>{{ 'SPRINT4.LOT' | translate }}</mat-label><mat-select [(ngModel)]="filtrosUi.loteId"><mat-option [value]="null">{{ 'CUPPING_SESSIONS.FILTER_ANY' | translate }}</mat-option><mat-option *ngFor="let id of lotes" [value]="id">{{ id }}</mat-option></mat-select></mat-form-field>
+    <mat-form-field appearance="outline"><mat-label>{{ 'SPRINT4.FROM' | translate }}</mat-label><input matInput [matDatepicker]="fromPicker" [(ngModel)]="filtrosUi.desde" /><mat-datepicker-toggle matIconSuffix [for]="fromPicker"></mat-datepicker-toggle><mat-datepicker #fromPicker></mat-datepicker></mat-form-field>
+    <mat-form-field appearance="outline"><mat-label>{{ 'SPRINT4.TO' | translate }}</mat-label><input matInput [matDatepicker]="toPicker" [(ngModel)]="filtrosUi.hasta" /><mat-datepicker-toggle matIconSuffix [for]="toPicker"></mat-datepicker-toggle><mat-datepicker #toPicker></mat-datepicker></mat-form-field>
     <div class="filter-item">
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>{{ 'CUPPING_SESSIONS.ORIGIN' | translate }}</mat-label>

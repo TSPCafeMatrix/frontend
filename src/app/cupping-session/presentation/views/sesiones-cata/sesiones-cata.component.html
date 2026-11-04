@@ -121,6 +121,12 @@
         </div>
 
         <div class="compare-radars-section">
+          <h3>{{ 'SPRINT4.OVERLAY' | translate }}</h3>
+          <svg *ngIf="sesionCompareA && sesionCompareB" viewBox="0 0 200 200" width="240" height="240" role="img" [attr.aria-label]="'SPRINT4.OVERLAY' | translate">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#bbb" />
+            <polygon [attr.points]="radarPoints(sesionCompareA)" fill="#00897b55" stroke="#00897b" stroke-width="2" />
+            <polygon [attr.points]="radarPoints(sesionCompareB)" fill="#ff980055" stroke="#ff9800" stroke-width="2" />
+          </svg>
           <h3 class="compare-radars-heading">{{ 'CUPPING_SESSIONS.COMPARE_VISUAL_RADARS' | translate }}</h3>
           <p class="compare-radars-hint" *ngIf="!sesionCompareA || !sesionCompareB">
             {{ 'CUPPING_SESSIONS.COMPARE_SELECT_TWO_RADARS' | translate }}
@@ -162,6 +168,15 @@
           <tr mat-row *matRowDef="let row; columns: ['metric', 'a', 'b']"></tr>
         </table>
       </div>
+
+      <section *ngIf="trendSessions.length" class="trend-view">
+        <h2>{{ 'SPRINT4.TREND' | translate }}</h2>
+        <svg viewBox="0 0 400 200" width="100%" height="200" role="img" [attr.aria-label]="'SPRINT4.TREND' | translate">
+          <line x1="20" y1="190" x2="380" y2="190" stroke="#777" />
+          <polyline [attr.points]="trendPoints" fill="none" stroke="#6d4c41" stroke-width="3" />
+        </svg>
+        <p>{{ trendSessions[0].sessionDate | slice:0:10 }} – {{ trendSessions[trendSessions.length - 1].sessionDate | slice:0:10 }}</p>
+      </section>
 
       <div class="new-cata-button-container" *ngIf="!mostrarComparacion">
         <button mat-raised-button type="button" (click)="iniciarNuevaCata()" class="new-cata-button">

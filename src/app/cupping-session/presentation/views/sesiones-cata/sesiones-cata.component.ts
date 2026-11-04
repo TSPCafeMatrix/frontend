@@ -80,11 +80,36 @@ export class SesionesCataComponent implements OnInit {
   compareIdA: number | null = null;
   compareIdB: number | null = null;
 
+  get trendSessions(): CuppingSessionEntry[] {
+    return this.sesionesFiltradas.filter(s => !!s.resultsJson).sort((a, b) => a.sessionDate.localeCompare(b.sessionDate));
+  }
+
+  get trendPoints(): string {
+    const sessions = this.trendSessions;
+    return sessions.map((session, index) => {
+      const values = Object.values(parseSensory(session.resultsJson));
+      const average = values.reduce((sum, value) => sum + value, 0) / values.length;
+      const x = sessions.length === 1 ? 200 : 20 + index * 360 / (sessions.length - 1);
+      return `${x},${190 - average * 17}`;
+    }).join(' ');
+  }
+
+  radarPoints(session: CuppingSessionEntry | undefined): string {
+    if (!session) return '';
+    return Object.values(parseSensory(session.resultsJson)).map((score, index) => {
+      const angle = -Math.PI / 2 + index * Math.PI / 3;
+      return `${100 + Math.cos(angle) * score * 8},${100 + Math.sin(angle) * score * 8}`;
+    }).join(' ');
+  }
+
   filtros: CuppingFiltrosAplicados = {
     origen: '',
     variedad: '',
     fecha: null,
     procesamiento: '',
+    loteId: null,
+    desde: null,
+    hasta: null,
   };
 
   readonly compareRows: CuppingCompareRow[] = [
@@ -143,6 +168,9 @@ export class SesionesCataComponent implements OnInit {
           (!this.filtros.origen || s.origin === this.filtros.origen) &&
           (!this.filtros.variedad || s.variety === this.filtros.variedad) &&
           (!this.filtros.procesamiento || s.processing === this.filtros.procesamiento) &&
+          (this.filtros.loteId == null || s.coffeeLotId === this.filtros.loteId) &&
+          (!this.filtros.desde || s.sessionDate.slice(0, 10) >= this.filtros.desde) &&
+          (!this.filtros.hasta || s.sessionDate.slice(0, 10) <= this.filtros.hasta) &&
           (!this.filtros.fecha || s.sessionDate.slice(0, 10) === this.filtros.fecha),
       );
     if (this.favoritesOnly) {
@@ -254,7 +282,10 @@ export class SesionesCataComponent implements OnInit {
 
   iniciarNuevaCata(): void {
     const dialogRef = this.dialog.open(NuevasCataComponent, {
-      width: '500px',
+      width: 'min(500px, 95vw)',
+      maxWidth: '95vw',
+      height: 'min(850px, 90dvh)',
+      maxHeight: '90dvh',
       backdropClass: 'dialog-backdrop',
       panelClass: 'filter-dialog-panel',
     });
@@ -272,8 +303,10 @@ export class SesionesCataComponent implements OnInit {
         processing: nueva.processing,
         sessionDate: nueva.sessionDate,
         favorite: false,
-        resultsJson: null,
+        resultsJson: nueva.resultsJson,
         roastStyleNotes: nueva.roastStyleNotes ? nueva.roastStyleNotes : null,
+        coffeeLotId: nueva.coffeeLotId,
+        roastProfileId: nueva.roastProfileId,
       };
       this.cuppingSessionApi.create(entity).subscribe({
         next: (creada) => {

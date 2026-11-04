@@ -1,8 +1,13 @@
 .dialog-container {
-  padding: 2rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: 1.5rem;
   background-color: #F3F3F3;
   border-radius: 12px;
-  min-width: 400px;
+  width: 100%;
 }
 
 .dialog-title {
@@ -19,7 +24,11 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  margin-bottom: 2rem;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 0.25rem 1rem 0;
+  flex: 1;
 }
 
 mat-form-field {
@@ -40,6 +49,8 @@ mat-form-field {
 .actions {
   display: flex;
   justify-content: center;
+  flex: none;
+  padding-top: 1rem;
 }
 
 .create-button {
@@ -47,3 +58,18 @@ mat-form-field {
   color: white !important;
   padding: 0.5rem 2rem;
 }
+.sensory-input { display: grid; gap: .5rem; }
+.sensory-input label { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.flavor-wheel { text-align: center; }
+.flavor-wheel button { border: 0; border-radius: 50%; width: 5.5rem; height: 5.5rem; margin: .25rem; background: #ead9b9; cursor: pointer; }
+.flavor-wheel button:nth-of-type(2n) { background: #e7af82; }
+.flavor-wheel button:nth-of-type(3n) { background: #b7c997; }
+.flavor-wheel button.selected { outline: 3px solid #4d3824; }
+.flavor-disc { position: relative; width: 18rem; height: 18rem; margin: 0 auto; border-radius: 50%; background: #f5ead4; }
+.flavor-disc button { position: absolute; margin: 0; transform: translate(-50%, -50%); }
+.flavor-disc button:nth-child(1) { left: 50%; top: 17%; }
+.flavor-disc button:nth-child(2) { left: 78%; top: 33%; }
+.flavor-disc button:nth-child(3) { left: 78%; top: 67%; }
+.flavor-disc button:nth-child(4) { left: 50%; top: 83%; }
+.flavor-disc button:nth-child(5) { left: 22%; top: 67%; }
+.flavor-disc button:nth-child(6) { left: 22%; top: 33%; }

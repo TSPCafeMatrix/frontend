@@ -35,4 +35,14 @@
   <div class="comparison-graph">
     <canvas #comparisonCanvas width="800" height="600"></canvas>
   </div>
+  <p *ngIf="comparisonMetrics.length < 2">{{ 'SPRINT4.SELECT_TWO_PROFILES' | translate }}</p>
+  <table *ngIf="comparisonMetrics.length > 0">
+    <thead><tr><th>{{ 'SPRINT4.PROFILE' | translate }}</th><th>{{ 'SPRINT4.DURATION' | translate }}</th><th>{{ 'SPRINT4.TEMP_RISE' | translate }}</th><th>{{ 'SPRINT4.RATE' | translate }}</th></tr></thead>
+    <tbody><tr *ngFor="let metric of comparisonMetrics"><td>{{ metric.label }}</td><td>{{ metric.duration }}</td><td>{{ metric.temperatureRise | number:'1.0-1' }}</td><td>{{ metric.rate | number:'1.1-1' }}</td></tr></tbody>
+  </table>
+  <div *ngIf="comparisonSummary as summary">
+    <p>{{ 'SPRINT4.AVERAGE_DURATION' | translate }}: {{ summary.averageDuration | number:'1.1-1' }} min</p>
+    <p>{{ 'SPRINT4.AVERAGE_RATE' | translate }}: {{ summary.averageRate | number:'1.1-1' }} °C/min</p>
+    <p>{{ 'SPRINT4.DURATION_RANGE' | translate }}: {{ summary.durationRange | number:'1.1-1' }} min</p>
+  </div>
 </div>

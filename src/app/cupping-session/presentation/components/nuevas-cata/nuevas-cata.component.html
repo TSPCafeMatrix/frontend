@@ -86,6 +86,17 @@
     </mat-form-field>
 
     <mat-form-field appearance="outline">
+      <mat-label>{{ 'CUPPING_SESSIONS.COFFEE_LOT_LABEL' | translate }}</mat-label>
+      <mat-select [(ngModel)]="form.coffeeLotId" name="coffeeLotId" (ngModelChange)="onLotChange()">
+        <mat-option [value]="null">{{ 'CUPPING_SESSIONS.COFFEE_LOT_NONE' | translate }}</mat-option>
+        <mat-option *ngFor="let lote of lotes" [value]="lote.id">
+          {{ lote.lot_name }}
+        </mat-option>
+      </mat-select>
+      <mat-hint>{{ 'CUPPING_SESSIONS.COFFEE_LOT_HINT' | translate }}</mat-hint>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
       <mat-label>{{ 'CUPPING_SESSIONS.ROAST_STYLE_NOTES_LABEL' | translate }}</mat-label>
       <textarea
         matInput
@@ -95,6 +106,26 @@
         [placeholder]="'CUPPING_SESSIONS.ROAST_STYLE_NOTES_PLACEHOLDER' | translate"
       ></textarea>
     </mat-form-field>
+    <mat-form-field *ngIf="form.coffeeLotId" appearance="outline">
+      <mat-label>{{ 'SPRINT4.ROAST_PROFILE' | translate }}</mat-label>
+      <mat-select [(ngModel)]="form.roastProfileId" name="roastProfileId">
+        <mat-option [value]="null">{{ 'CUPPING_SESSIONS.COFFEE_LOT_NONE' | translate }}</mat-option>
+        <mat-option *ngFor="let profile of availableProfiles" [value]="profile.id">{{ profile.name }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <section class="sensory-input" aria-label="Sensory scores">
+      <h3>{{ 'SPRINT4.SENSORY_SCORES' | translate }}</h3>
+      <label *ngFor="let key of scoreKeys">
+        {{ 'SPRINT4.SCORE.' + key | translate }}: {{ scores[key] }}
+        <input type="range" min="0" max="10" step="1" [(ngModel)]="scores[key]" [name]="key" />
+      </label>
+    </section>
+    <section class="flavor-wheel">
+      <h3>{{ 'SPRINT4.FLAVOR_WHEEL' | translate }}</h3>
+      <div class="flavor-disc">
+      <button *ngFor="let flavor of flavors" type="button" [class.selected]="selectedFlavors.includes(flavor)" [attr.aria-pressed]="selectedFlavors.includes(flavor)" (click)="toggleFlavor(flavor)">{{ 'SPRINT4.FLAVOR.' + flavor | translate }}</button>
+      </div>
+    </section>
   </div>
 
   <div *ngIf="formErrorKey" class="nueva-cata-form-error" role="alert">{{ formErrorKey | translate }}</div>

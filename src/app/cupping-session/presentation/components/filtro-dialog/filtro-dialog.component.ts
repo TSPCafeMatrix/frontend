@@ -12,6 +12,7 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { MatIconModule } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
 import type { CuppingSessionEntry } from '../../../../cupping-session/domain/model/cupping-session-entry.entity';
+import { dateToIsoLocal } from '../../../domain/local-calendar-date';
 
 export interface CuppingFiltroDialogData {
   sessions: CuppingSessionEntry[];
@@ -23,6 +24,9 @@ export interface CuppingFiltrosAplicados {
   variedad: string;
   fecha: string | null;
   procesamiento: string;
+  loteId: number | null;
+  desde: string | null;
+  hasta: string | null;
 }
 
 @Component({
@@ -50,7 +54,11 @@ export class FiltroDialogComponent implements OnInit {
     variedad: '',
     fecha: null as Date | null,
     procesamiento: '',
+    loteId: null as number | null,
+    desde: null as Date | null,
+    hasta: null as Date | null,
   };
+  lotes: number[] = [];
 
   origenes: string[] = [];
   variedades: string[] = [];
@@ -80,6 +88,7 @@ export class FiltroDialogComponent implements OnInit {
     this.origenes = [...origins].sort((a, b) => a.localeCompare(b));
     this.variedades = [...varieties].sort((a, b) => a.localeCompare(b));
     this.procesamientos = [...processings].sort((a, b) => a.localeCompare(b));
+    this.lotes = [...new Set(sessions.map(s => s.coffeeLotId).filter((id): id is number => id != null))];
 
     const init = this.data?.initial;
     if (init) {
@@ -87,19 +96,25 @@ export class FiltroDialogComponent implements OnInit {
       this.filtrosUi.variedad = init.variedad ?? '';
       this.filtrosUi.procesamiento = init.procesamiento ?? '';
       this.filtrosUi.fecha = init.fecha ? new Date(`${init.fecha}T12:00:00`) : null;
+      this.filtrosUi.loteId = init.loteId ?? null;
+      this.filtrosUi.desde = init.desde ? new Date(`${init.desde}T12:00:00`) : null;
+      this.filtrosUi.hasta = init.hasta ? new Date(`${init.hasta}T12:00:00`) : null;
     }
   }
 
   aplicarFiltros(): void {
     let fechaIso: string | null = null;
     if (this.filtrosUi.fecha instanceof Date && !Number.isNaN(this.filtrosUi.fecha.getTime())) {
-      fechaIso = this.filtrosUi.fecha.toISOString().slice(0, 10);
+      fechaIso = dateToIsoLocal(this.filtrosUi.fecha);
     }
     this.dialogRef.close({
       origen: this.filtrosUi.origen,
       variedad: this.filtrosUi.variedad,
       fecha: fechaIso,
       procesamiento: this.filtrosUi.procesamiento,
+      loteId: this.filtrosUi.loteId,
+      desde: this.filtrosUi.desde ? dateToIsoLocal(this.filtrosUi.desde) : null,
+      hasta: this.filtrosUi.hasta ? dateToIsoLocal(this.filtrosUi.hasta) : null,
     });
   }
 }

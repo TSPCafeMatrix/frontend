@@ -22,6 +22,32 @@ export class RoastProfileComparisonComponent implements OnInit {
   profiles: RoastProfile[] = [];
   roastSelectors: string[] = ['', ''];
 
+  get selectedProfiles(): RoastProfile[] {
+    const selected = this.roastSelectors
+      .map(id => this.profiles.find(profile => profile.id === Number(id)))
+      .filter((profile): profile is RoastProfile => profile !== undefined);
+    return selected.filter((profile, index) => selected.findIndex(item => item.id === profile.id) === index);
+  }
+
+  get comparisonSummary(): { averageDuration: number; averageRate: number; durationRange: number } | null {
+    const metrics = this.comparisonMetrics;
+    if (metrics.length < 2) return null;
+    return {
+      averageDuration: metrics.reduce((sum, item) => sum + item.duration, 0) / metrics.length,
+      averageRate: metrics.reduce((sum, item) => sum + item.rate, 0) / metrics.length,
+      durationRange: Math.max(...metrics.map(item => item.duration)) - Math.min(...metrics.map(item => item.duration)),
+    };
+  }
+
+  get comparisonMetrics(): { label: string; duration: number; temperatureRise: number; rate: number }[] {
+    return this.selectedProfiles.map(profile => ({
+      label: profile.name,
+      duration: profile.duration,
+      temperatureRise: profile.tempEnd - profile.tempStart,
+      rate: profile.duration > 0 ? (profile.tempEnd - profile.tempStart) / profile.duration : 0,
+    }));
+  }
+
   constructor(
     private roastProfileApi: RoastProfileApi,
     private translate: TranslateService,
@@ -57,9 +83,7 @@ export class RoastProfileComparisonComponent implements OnInit {
     const graphWidth = canvas.width - padding * 2;
     const graphHeight = canvas.height - padding * 2;
 
-    const selectedProfiles = this.roastSelectors
-      .map(id => this.profiles.find(p => p.id === Number(id)))
-      .filter(p => !!p) as RoastProfile[];
+    const selectedProfiles = this.selectedProfiles;
 
     if (selectedProfiles.length === 0) return;
 
