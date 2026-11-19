@@ -30,6 +30,10 @@ import { RecipeDetailComponent } from './preparation/presentation/views/recipe-d
 import { EditProfileSessionPageComponent } from './auth/presentation/views/edit-profile-session-page/edit-profile-session-page.component';
 import { ChangePlanComponent } from './subscription/presentation/components/change-plan/change-plan.component';
 import { ConfirmChangePlanComponent } from './subscription/presentation/components/confirm-change-plan/confirm-change-plan.component';
+import { ViewCalibrationPageComponent } from './calibrations/presentation/views/view-calibration-page/view-calibration-page.component';
+import { AddCalibrationPageComponent } from './calibrations/presentation/views/add-calibration-page/add-calibration-page.component';
+import { EditCalibrationPageComponent } from './calibrations/presentation/views/edit-calibration-page/edit-calibration-page.component';
+import { MoreInfoPageComponent } from './calibrations/presentation/views/more-info-page/more-info-page.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -70,5 +74,9 @@ export const routes: Routes = [
   { path: 'profiles-roasting', component: RoastingPageComponent, canActivate: [AuthGuard] },
   { path: 'compare-profile', component: RoastProfileComparisonComponent, canActivate: [AuthGuard] },
   { path: 'roast-flavor-correlation', component: RoastFlavorCorrelationComponent, canActivate: [AuthGuard] },
+  { path: 'grind-calibration', component: ViewCalibrationPageComponent, canActivate: [AuthGuard] },
+  { path: 'add-new-calibration', component: AddCalibrationPageComponent, canActivate: [AuthGuard] },
+  { path: 'edit-calibration/:id', component: EditCalibrationPageComponent, canActivate: [AuthGuard] },
+  { path: 'more-info-calibration/:id', component: MoreInfoPageComponent, canActivate: [AuthGuard] },
   { path: '**', component: PageNotFoundComponent },
 ];
