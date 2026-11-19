@@ -36,6 +36,8 @@ import { EditCalibrationPageComponent } from './calibrations/presentation/views/
 import { MoreInfoPageComponent } from './calibrations/presentation/views/more-info-page/more-info-page.component';
 import { BeverageListPageComponent } from './beverages/presentation/views/beverage-list-page/beverage-list-page.component';
 import { BeverageFormPageComponent } from './beverages/presentation/views/beverage-form-page/beverage-form-page.component';
+import { BrewMethodListPageComponent } from './brew-methods/presentation/views/brew-method-list-page/brew-method-list-page.component';
+import { BrewMethodFormPageComponent } from './brew-methods/presentation/views/brew-method-form-page/brew-method-form-page.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -83,5 +85,8 @@ export const routes: Routes = [
   { path: 'beverages', component: BeverageListPageComponent, canActivate: [AuthGuard] },
   { path: 'beverages/new', component: BeverageFormPageComponent, canActivate: [AuthGuard] },
   { path: 'beverages/edit/:id', component: BeverageFormPageComponent, canActivate: [AuthGuard] },
+  { path: 'brew-methods', component: BrewMethodListPageComponent, canActivate: [AuthGuard] },
+  { path: 'brew-methods/new', component: BrewMethodFormPageComponent, canActivate: [AuthGuard] },
+  { path: 'brew-methods/edit/:id', component: BrewMethodFormPageComponent, canActivate: [AuthGuard] },
   { path: '**', component: PageNotFoundComponent },
 ];

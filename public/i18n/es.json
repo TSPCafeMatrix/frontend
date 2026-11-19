@@ -291,7 +291,8 @@
       "ROAST_FLAVOR_CORRELATION": "Correlación Tueste-Sabor",
       "GRIND_CALIBRATION": "Calibración de Molienda",
       "BREW_RECIPES": "Recetas",
-      "BEVERAGES": "Bebidas"
+      "BEVERAGES": "Bebidas",
+      "BREW_METHODS": "Métodos de preparación"
     }
   },
   "TERMS": {
@@ -457,7 +458,8 @@
     "BREW_RECIPES": "Bebidas y recetas",
     "RECIPE_VIEW": "Receta",
     "PORTFOLIO_VIEW": "Portafolio",
-    "BEVERAGES": "Bebidas"
+    "BEVERAGES": "Bebidas",
+    "BREW_METHODS": "Métodos de preparación"
   },
   "SEARCH": {
     "PLACEHOLDER": "Buscar lote..."
@@ -1871,6 +1873,60 @@
       "NO_SUPPLIES": "Agregá al menos un insumo",
       "LOAD": "No se pudieron cargar las bebidas",
       "SAVE": "No se pudo guardar la bebida"
+    }
+  },
+  "BREW_METHODS": {
+    "TITLE": "Métodos de preparación",
+    "SUBTITLE": "Tus parámetros estándar de extracción: dosis, agua, temperatura, tiempo y molienda",
+    "NEW": "Nuevo método",
+    "NEW_TITLE": "Nuevo método de preparación",
+    "EDIT_TITLE": "Editar método de preparación",
+    "EDIT": "Editar",
+    "DELETE": "Eliminar",
+    "SEARCH": "Buscar por nombre, método o equipo...",
+    "NO_DATA": "Todavía no registraste métodos. Creá el primero con tu receta base.",
+    "NO_RESULTS": "No hay métodos que coincidan con la búsqueda.",
+    "DELETE_CONFIRMATION": "¿Eliminar el método \"{{name}}\"?",
+    "DELETE_SUCCESS": "Método eliminado",
+    "CREATE_SUCCESS": "Método registrado",
+    "UPDATE_SUCCESS": "Método actualizado",
+    "TABLE": {
+      "NAME": "Nombre",
+      "METHOD": "Método",
+      "RECIPE": "Dosis · Agua",
+      "RATIO": "Ratio",
+      "TEMPERATURE": "Temperatura",
+      "TIME": "Tiempo",
+      "CALIBRATION": "Molienda"
+    },
+    "FORM": {
+      "GENERAL": "Datos del método",
+      "NAME": "Nombre",
+      "METHOD": "Método de extracción",
+      "EQUIPMENT": "Equipo (opcional)",
+      "PARAMETERS": "Parámetros de extracción",
+      "DOSE": "Dosis de café",
+      "WATER": "Agua",
+      "TEMPERATURE": "Temperatura",
+      "TIME": "Tiempo",
+      "GRIND": "Molienda",
+      "CALIBRATION": "Calibración de molienda",
+      "NO_CALIBRATION": "Sin calibración",
+      "NO_CALIBRATIONS_YET": "Todavía no tenés calibraciones registradas.",
+      "CREATE_CALIBRATION": "Registrar una calibración",
+      "NOTES": "Notas (opcional)",
+      "SUMMARY": "Ratio café:agua",
+      "RATIO_CAPTION": "gramos de agua por gramo de café",
+      "CANCEL": "Cancelar",
+      "SAVE": "Guardar"
+    },
+    "ERRORS": {
+      "REQUIRED": "Campo obligatorio",
+      "POSITIVE": "Ingresá un valor mayor a 0",
+      "TEMPERATURE": "Entre 0 y 100 °C",
+      "WATER_DOSE": "El agua debe ser mayor que la dosis de café.",
+      "LOAD": "No se pudieron cargar los métodos",
+      "SAVE": "No se pudo guardar el método"
     }
   }
 }

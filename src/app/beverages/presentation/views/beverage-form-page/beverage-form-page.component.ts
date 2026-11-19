@@ -25,7 +25,7 @@ import {
   beverageMarginPercentage,
   supplyCost,
 } from '../../../domain/model/beverage-cost';
-import { navigateHome } from '../../navigate-home';
+import { navigateHome } from '../../../../shared/presentation/navigate-home';
 
 @Component({
   selector: 'app-beverage-form-page',

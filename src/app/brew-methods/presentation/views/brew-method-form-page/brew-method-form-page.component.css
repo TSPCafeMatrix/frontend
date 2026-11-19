@@ -1,0 +1,114 @@
+.page-title {
+  margin: 0 0 1.25rem;
+  font-size: 2rem;
+  color: #414535;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
+}
+
+.card h2 {
+  margin: 0.5rem 0 1rem;
+  font-size: 1.15rem;
+  color: #414535;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 1rem;
+}
+
+.grid.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.full {
+  width: 100%;
+}
+
+.hint {
+  margin: -0.5rem 0 1rem;
+  color: #6b7a74;
+  font-size: 14px;
+}
+
+.warning {
+  background: #fdecea;
+  color: #c62828;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  font-size: 14px;
+  margin-top: 0;
+}
+
+.summary {
+  position: sticky;
+  top: 1rem;
+}
+
+.ratio-big {
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: #618985;
+  text-align: center;
+}
+
+.ratio-caption {
+  text-align: center;
+  color: #6b7a74;
+  margin: 0 0 1rem;
+  font-size: 13px;
+}
+
+.summary dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.6rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.summary dt {
+  color: #4a5a54;
+}
+
+.summary dd {
+  margin: 0;
+  font-weight: 600;
+  color: #414535;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.primary-btn {
+  background: #414535 !important;
+  color: #fff !important;
+  border-radius: 20px;
+}
+
+@media (max-width: 1000px) {
+  .layout,
+  .grid,
+  .grid.four {
+    grid-template-columns: 1fr;
+  }
+
+  .summary {
+    position: static;
+  }
+}

@@ -1,0 +1,88 @@
+<mat-toolbar color="primary">
+  <app-toolbar />
+</mat-toolbar>
+
+<div class="body">
+  <div class="brew-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a (click)="goToHome()">{{ 'BREADCRUMB.HOME' | translate }}</a>
+      <span class="breadcrumb-sep">&gt;</span>
+      <span class="breadcrumb-current">{{ 'BREADCRUMB.BREW_METHODS' | translate }}</span>
+    </nav>
+
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">{{ 'BREW_METHODS.TITLE' | translate }}</h1>
+        <p class="page-subtitle">{{ 'BREW_METHODS.SUBTITLE' | translate }}</p>
+      </div>
+      <button type="button" mat-raised-button class="primary-btn" (click)="goToCreate()">
+        <mat-icon>add</mat-icon> {{ 'BREW_METHODS.NEW' | translate }}
+      </button>
+    </header>
+
+    <mat-form-field appearance="fill" class="search-field">
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput [placeholder]="'BREW_METHODS.SEARCH' | translate" [(ngModel)]="search" (ngModelChange)="filter()" />
+      @if (search) {
+        <button type="button" matSuffix mat-icon-button (click)="clearSearch()"><mat-icon>close</mat-icon></button>
+      }
+    </mat-form-field>
+
+    @if (!loading && filtered.length === 0) {
+      <div class="no-data">{{ (methods.length ? 'BREW_METHODS.NO_RESULTS' : 'BREW_METHODS.NO_DATA') | translate }}</div>
+    }
+
+    @if (filtered.length > 0) {
+      <div class="table-card">
+        <table mat-table [dataSource]="filtered" class="brew-table">
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>{{ 'BREW_METHODS.TABLE.NAME' | translate }}</th>
+            <td mat-cell *matCellDef="let m">
+              <div class="cell-name">{{ m.name }}</div>
+              @if (m.equipment) {
+                <div class="cell-sub">{{ m.equipment }}</div>
+              }
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="method">
+            <th mat-header-cell *matHeaderCellDef>{{ 'BREW_METHODS.TABLE.METHOD' | translate }}</th>
+            <td mat-cell *matCellDef="let m"><span class="chip">{{ typeLabel(m.method) }}</span></td>
+          </ng-container>
+          <ng-container matColumnDef="recipe">
+            <th mat-header-cell *matHeaderCellDef>{{ 'BREW_METHODS.TABLE.RECIPE' | translate }}</th>
+            <td mat-cell *matCellDef="let m" class="nowrap">{{ m.doseGrams }} g · {{ m.waterMl }} ml</td>
+          </ng-container>
+          <ng-container matColumnDef="ratio">
+            <th mat-header-cell *matHeaderCellDef>{{ 'BREW_METHODS.TABLE.RATIO' | translate }}</th>
+            <td mat-cell *matCellDef="let m" class="ratio">{{ m.ratioLabel }}</td>
+          </ng-container>
+          <ng-container matColumnDef="temperature">
+            <th mat-header-cell *matHeaderCellDef>{{ 'BREW_METHODS.TABLE.TEMPERATURE' | translate }}</th>
+            <td mat-cell *matCellDef="let m" class="nowrap">{{ m.waterTemperatureC }} °C</td>
+          </ng-container>
+          <ng-container matColumnDef="time">
+            <th mat-header-cell *matHeaderCellDef>{{ 'BREW_METHODS.TABLE.TIME' | translate }}</th>
+            <td mat-cell *matCellDef="let m" class="nowrap">{{ time(m.brewTimeSeconds) }}</td>
+          </ng-container>
+          <ng-container matColumnDef="calibration">
+            <th mat-header-cell *matHeaderCellDef>{{ 'BREW_METHODS.TABLE.CALIBRATION' | translate }}</th>
+            <td mat-cell *matCellDef="let m">{{ calibrationName(m.grindCalibrationId) }}</td>
+          </ng-container>
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let m" class="actions">
+              <button type="button" mat-icon-button (click)="goToEdit(m.id)" [attr.aria-label]="'BREW_METHODS.EDIT' | translate">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button type="button" mat-icon-button (click)="remove(m)" [attr.aria-label]="'BREW_METHODS.DELETE' | translate">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="columns"></tr>
+          <tr mat-row *matRowDef="let row; columns: columns"></tr>
+        </table>
+      </div>
+    }
+  </div>
+</div>

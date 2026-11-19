@@ -1,0 +1,114 @@
+<mat-toolbar color="primary">
+  <app-toolbar />
+</mat-toolbar>
+
+<div class="body">
+  <div class="brew-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a (click)="goToHome()">{{ 'BREADCRUMB.HOME' | translate }}</a>
+      <span class="breadcrumb-sep">&gt;</span>
+      <a (click)="cancel()">{{ 'BREADCRUMB.BREW_METHODS' | translate }}</a>
+      <span class="breadcrumb-sep">&gt;</span>
+      <span class="breadcrumb-current">{{ (isEdit ? 'BREW_METHODS.EDIT_TITLE' : 'BREW_METHODS.NEW_TITLE') | translate }}</span>
+    </nav>
+
+    <h1 class="page-title">{{ (isEdit ? 'BREW_METHODS.EDIT_TITLE' : 'BREW_METHODS.NEW_TITLE') | translate }}</h1>
+
+    <form [formGroup]="form" (ngSubmit)="save()" class="layout">
+      <section class="card">
+        <h2>{{ 'BREW_METHODS.FORM.GENERAL' | translate }}</h2>
+        <div class="grid">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'BREW_METHODS.FORM.NAME' | translate }}</mat-label>
+            <input matInput formControlName="name" id="bm-name" />
+            <mat-error>{{ 'BREW_METHODS.ERRORS.REQUIRED' | translate }}</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'BREW_METHODS.FORM.METHOD' | translate }}</mat-label>
+            <mat-select formControlName="method" id="bm-method">
+              @for (t of types; track t.value) {
+                <mat-option [value]="t.value">{{ t.label }}</mat-option>
+              }
+            </mat-select>
+            <mat-error>{{ 'BREW_METHODS.ERRORS.REQUIRED' | translate }}</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'BREW_METHODS.FORM.EQUIPMENT' | translate }}</mat-label>
+            <input matInput formControlName="equipment" id="bm-equipment" />
+          </mat-form-field>
+        </div>
+
+        <h2>{{ 'BREW_METHODS.FORM.PARAMETERS' | translate }}</h2>
+        <div class="grid four">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'BREW_METHODS.FORM.DOSE' | translate }}</mat-label>
+            <input matInput type="number" min="0" step="0.1" formControlName="doseGrams" id="bm-dose" />
+            <span matTextSuffix>g</span>
+            <mat-error>{{ 'BREW_METHODS.ERRORS.POSITIVE' | translate }}</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'BREW_METHODS.FORM.WATER' | translate }}</mat-label>
+            <input matInput type="number" min="0" step="1" formControlName="waterMl" id="bm-water" />
+            <span matTextSuffix>ml</span>
+            <mat-error>{{ 'BREW_METHODS.ERRORS.POSITIVE' | translate }}</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'BREW_METHODS.FORM.TEMPERATURE' | translate }}</mat-label>
+            <input matInput type="number" min="0" max="100" formControlName="waterTemperatureC" id="bm-temp" />
+            <span matTextSuffix>°C</span>
+            <mat-error>{{ 'BREW_METHODS.ERRORS.TEMPERATURE' | translate }}</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'BREW_METHODS.FORM.TIME' | translate }}</mat-label>
+            <input matInput type="number" min="1" formControlName="brewTimeSeconds" id="bm-time" />
+            <span matTextSuffix>s</span>
+            <mat-error>{{ 'BREW_METHODS.ERRORS.POSITIVE' | translate }}</mat-error>
+          </mat-form-field>
+        </div>
+        @if (waterNotAboveDose) {
+          <p class="warning" id="bm-water-warning">{{ 'BREW_METHODS.ERRORS.WATER_DOSE' | translate }}</p>
+        }
+
+        <h2>{{ 'BREW_METHODS.FORM.GRIND' | translate }}</h2>
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>{{ 'BREW_METHODS.FORM.CALIBRATION' | translate }}</mat-label>
+          <mat-select formControlName="grindCalibrationId" id="bm-calibration">
+            <mat-option [value]="null">{{ 'BREW_METHODS.FORM.NO_CALIBRATION' | translate }}</mat-option>
+            @for (c of calibrations; track c.id) {
+              <mat-option [value]="c.id">{{ c.name }} · {{ c.equipment }} · {{ c.grindNumber }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        @if (calibrations.length === 0) {
+          <p class="hint">
+            {{ 'BREW_METHODS.FORM.NO_CALIBRATIONS_YET' | translate }}
+            <a routerLink="/add-new-calibration">{{ 'BREW_METHODS.FORM.CREATE_CALIBRATION' | translate }}</a>
+          </p>
+        }
+
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>{{ 'BREW_METHODS.FORM.NOTES' | translate }}</mat-label>
+          <textarea matInput rows="3" formControlName="notes" id="bm-notes"></textarea>
+        </mat-form-field>
+      </section>
+
+      <aside class="card summary">
+        <h2>{{ 'BREW_METHODS.FORM.SUMMARY' | translate }}</h2>
+        <div class="ratio-big" id="bm-ratio-preview">{{ ratioPreview }}</div>
+        <p class="ratio-caption">{{ 'BREW_METHODS.FORM.RATIO_CAPTION' | translate }}</p>
+        <dl>
+          <dt>{{ 'BREW_METHODS.TABLE.TEMPERATURE' | translate }}</dt>
+          <dd>{{ form.value.waterTemperatureC ?? '—' }} °C</dd>
+          <dt>{{ 'BREW_METHODS.TABLE.TIME' | translate }}</dt>
+          <dd id="bm-time-preview">{{ timePreview }}</dd>
+        </dl>
+        <div class="actions">
+          <button type="button" mat-button (click)="cancel()">{{ 'BREW_METHODS.FORM.CANCEL' | translate }}</button>
+          <button type="submit" mat-raised-button class="primary-btn" [disabled]="saving" id="bm-save">
+            {{ 'BREW_METHODS.FORM.SAVE' | translate }}
+          </button>
+        </div>
+      </aside>
+    </form>
+  </div>
+</div>

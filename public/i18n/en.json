@@ -291,7 +291,8 @@
       "ROAST_FLAVOR_CORRELATION": "Roast-Flavor Correlation",
       "GRIND_CALIBRATION": "Grind Calibration",
       "BREW_RECIPES": "Brew Recipes",
-      "BEVERAGES": "Beverages"
+      "BEVERAGES": "Beverages",
+      "BREW_METHODS": "Brew methods"
     }
   },
   "TERMS": {
@@ -455,7 +456,8 @@
     "BREW_RECIPES": "Drinks & recipes",
     "RECIPE_VIEW": "Recipe",
     "PORTFOLIO_VIEW": "Portfolio",
-    "BEVERAGES": "Beverages"
+    "BEVERAGES": "Beverages",
+    "BREW_METHODS": "Brew methods"
   },
   "SEARCH": {
     "PLACEHOLDER": "Search lot..."
@@ -1869,6 +1871,60 @@
       "NO_SUPPLIES": "Add at least one supply",
       "LOAD": "Could not load beverages",
       "SAVE": "Could not save the beverage"
+    }
+  },
+  "BREW_METHODS": {
+    "TITLE": "Brew methods",
+    "SUBTITLE": "Your standard extraction parameters: dose, water, temperature, time and grind",
+    "NEW": "New method",
+    "NEW_TITLE": "New brew method",
+    "EDIT_TITLE": "Edit brew method",
+    "EDIT": "Edit",
+    "DELETE": "Delete",
+    "SEARCH": "Search by name, method or equipment...",
+    "NO_DATA": "You haven't registered any methods yet. Create the first one with your base recipe.",
+    "NO_RESULTS": "No methods match your search.",
+    "DELETE_CONFIRMATION": "Delete method \"{{name}}\"?",
+    "DELETE_SUCCESS": "Method deleted",
+    "CREATE_SUCCESS": "Method registered",
+    "UPDATE_SUCCESS": "Method updated",
+    "TABLE": {
+      "NAME": "Name",
+      "METHOD": "Method",
+      "RECIPE": "Dose · Water",
+      "RATIO": "Ratio",
+      "TEMPERATURE": "Temperature",
+      "TIME": "Time",
+      "CALIBRATION": "Grind"
+    },
+    "FORM": {
+      "GENERAL": "Method details",
+      "NAME": "Name",
+      "METHOD": "Extraction method",
+      "EQUIPMENT": "Equipment (optional)",
+      "PARAMETERS": "Extraction parameters",
+      "DOSE": "Coffee dose",
+      "WATER": "Water",
+      "TEMPERATURE": "Temperature",
+      "TIME": "Time",
+      "GRIND": "Grind",
+      "CALIBRATION": "Grind calibration",
+      "NO_CALIBRATION": "No calibration",
+      "NO_CALIBRATIONS_YET": "You don't have any calibrations yet.",
+      "CREATE_CALIBRATION": "Register a calibration",
+      "NOTES": "Notes (optional)",
+      "SUMMARY": "Coffee:water ratio",
+      "RATIO_CAPTION": "grams of water per gram of coffee",
+      "CANCEL": "Cancel",
+      "SAVE": "Save"
+    },
+    "ERRORS": {
+      "REQUIRED": "Required field",
+      "POSITIVE": "Enter a value greater than 0",
+      "TEMPERATURE": "Between 0 and 100 °C",
+      "WATER_DOSE": "Water must be greater than the coffee dose.",
+      "LOAD": "Could not load brew methods",
+      "SAVE": "Could not save the brew method"
     }
   }
 }

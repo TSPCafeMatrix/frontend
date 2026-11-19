@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Métodos de preparación">
+  <rect width="120" height="120" rx="16" fill="#e6efe9"/>
+  <path d="M34 30h52L66 62H54z" fill="#618985"/>
+  <path d="M54 62h12v6H54z" fill="#414535"/>
+  <path d="M40 74h40v16a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8z" fill="#414535"/>
+  <path d="M60 66v6" stroke="#618985" stroke-width="3" stroke-linecap="round"/>
+  <path d="M30 26h60" stroke="#414535" stroke-width="4" stroke-linecap="round"/>
+</svg>

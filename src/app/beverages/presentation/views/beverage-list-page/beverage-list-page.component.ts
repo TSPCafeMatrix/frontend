@@ -13,7 +13,7 @@ import { ToolbarComponent } from '../../../../public/presentation/components/too
 import { AuthService } from '../../../../auth/infrastructure/AuthService';
 import { BeveragesApi } from '../../../application/beverages.api';
 import type { Beverage } from '../../../domain/model/beverage.entity';
-import { navigateHome } from '../../navigate-home';
+import { navigateHome } from '../../../../shared/presentation/navigate-home';
 
 @Component({
   selector: 'app-beverage-list-page',
