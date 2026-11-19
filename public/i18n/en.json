@@ -290,7 +290,8 @@
       "DEFECT_LIBRARY": "Defect Library",
       "ROAST_FLAVOR_CORRELATION": "Roast-Flavor Correlation",
       "GRIND_CALIBRATION": "Grind Calibration",
-      "BREW_RECIPES": "Brew Recipes"
+      "BREW_RECIPES": "Brew Recipes",
+      "BEVERAGES": "Beverages"
     }
   },
   "TERMS": {
@@ -453,7 +454,8 @@
     "GRIND_CALIBRATION": "Grind calibration",
     "BREW_RECIPES": "Drinks & recipes",
     "RECIPE_VIEW": "Recipe",
-    "PORTFOLIO_VIEW": "Portfolio"
+    "PORTFOLIO_VIEW": "Portfolio",
+    "BEVERAGES": "Beverages"
   },
   "SEARCH": {
     "PLACEHOLDER": "Search lot..."
@@ -1819,5 +1821,54 @@
     "AVERAGE_DURATION": "Average duration",
     "AVERAGE_RATE": "Average rate",
     "DURATION_RANGE": "Duration range"
+  },
+  "BEVERAGES": {
+    "TITLE": "Beverage registry",
+    "SUBTITLE": "Supplies, cost and margin for every drink on your menu",
+    "NEW": "New beverage",
+    "NEW_TITLE": "New beverage",
+    "EDIT_TITLE": "Edit beverage",
+    "EDIT": "Edit",
+    "DELETE": "Delete",
+    "SEARCH": "Search by name, category or supply...",
+    "NO_DATA": "You haven't registered any beverages yet. Create the first one with its price and supplies.",
+    "NO_RESULTS": "No beverages match your search.",
+    "DELETE_CONFIRMATION": "Delete beverage \"{{name}}\"?",
+    "DELETE_SUCCESS": "Beverage deleted",
+    "CREATE_SUCCESS": "Beverage registered",
+    "UPDATE_SUCCESS": "Beverage updated",
+    "TABLE": {
+      "NAME": "Beverage",
+      "CATEGORY": "Category",
+      "PRICE": "Sale price",
+      "COST": "Cost",
+      "MARGIN": "Margin",
+      "SUPPLIES": "supplies"
+    },
+    "FORM": {
+      "GENERAL": "Beverage details",
+      "NAME": "Name",
+      "CATEGORY": "Category",
+      "PRICE": "Sale price",
+      "DESCRIPTION": "Description (optional)",
+      "SUPPLIES": "Supplies",
+      "ADD_SUPPLY": "Add supply",
+      "SUPPLY_NAME": "Supply",
+      "QUANTITY": "Quantity",
+      "UNIT": "Unit",
+      "UNIT_COST": "Unit cost",
+      "REMOVE_SUPPLY": "Remove supply",
+      "SUMMARY": "Summary",
+      "NEGATIVE_MARGIN": "Cost exceeds the sale price: this beverage loses money.",
+      "CANCEL": "Cancel",
+      "SAVE": "Save"
+    },
+    "ERRORS": {
+      "REQUIRED": "Required field",
+      "PRICE": "Enter a price greater than 0",
+      "NO_SUPPLIES": "Add at least one supply",
+      "LOAD": "Could not load beverages",
+      "SAVE": "Could not save the beverage"
+    }
   }
 }

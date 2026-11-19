@@ -1,0 +1,119 @@
+<mat-toolbar color="primary">
+  <app-toolbar />
+</mat-toolbar>
+
+<div class="body">
+  <div class="beverage-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a (click)="goToHome()">{{ 'BREADCRUMB.HOME' | translate }}</a>
+      <span class="breadcrumb-sep">&gt;</span>
+      <a (click)="cancel()">{{ 'BREADCRUMB.BEVERAGES' | translate }}</a>
+      <span class="breadcrumb-sep">&gt;</span>
+      <span class="breadcrumb-current">{{ (isEdit ? 'BEVERAGES.EDIT_TITLE' : 'BEVERAGES.NEW_TITLE') | translate }}</span>
+    </nav>
+
+    <h1 class="page-title">{{ (isEdit ? 'BEVERAGES.EDIT_TITLE' : 'BEVERAGES.NEW_TITLE') | translate }}</h1>
+
+    <form [formGroup]="form" (ngSubmit)="save()" class="layout">
+      <section class="card main">
+        <h2>{{ 'BEVERAGES.FORM.GENERAL' | translate }}</h2>
+        <div class="grid">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'BEVERAGES.FORM.NAME' | translate }}</mat-label>
+            <input matInput formControlName="name" id="beverage-name" />
+            <mat-error>{{ 'BEVERAGES.ERRORS.REQUIRED' | translate }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'BEVERAGES.FORM.CATEGORY' | translate }}</mat-label>
+            <mat-select formControlName="category" id="beverage-category">
+              @for (c of categories; track c) {
+                <mat-option [value]="c">{{ c }}</mat-option>
+              }
+            </mat-select>
+            <mat-error>{{ 'BEVERAGES.ERRORS.REQUIRED' | translate }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'BEVERAGES.FORM.PRICE' | translate }}</mat-label>
+            <span matTextPrefix>S/&nbsp;</span>
+            <input matInput type="number" min="0" step="0.10" formControlName="salePrice" id="beverage-price" />
+            <mat-error>{{ 'BEVERAGES.ERRORS.PRICE' | translate }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="span-3">
+            <mat-label>{{ 'BEVERAGES.FORM.DESCRIPTION' | translate }}</mat-label>
+            <textarea matInput rows="2" formControlName="description" id="beverage-description"></textarea>
+          </mat-form-field>
+        </div>
+
+        <div class="supplies-header">
+          <h2>{{ 'BEVERAGES.FORM.SUPPLIES' | translate }}</h2>
+          <button type="button" mat-stroked-button (click)="addSupply()" class="add-supply">
+            <mat-icon>add</mat-icon> {{ 'BEVERAGES.FORM.ADD_SUPPLY' | translate }}
+          </button>
+        </div>
+
+        @if (supplies.length === 0) {
+          <p class="hint">{{ 'BEVERAGES.ERRORS.NO_SUPPLIES' | translate }}</p>
+        }
+
+        <div formArrayName="supplies" class="supplies">
+          @for (row of supplies.controls; track row; let i = $index) {
+            <div class="supply-row" [formGroupName]="i">
+              <mat-form-field appearance="outline" class="s-name">
+                <mat-label>{{ 'BEVERAGES.FORM.SUPPLY_NAME' | translate }}</mat-label>
+                <input matInput formControlName="name" />
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="s-qty">
+                <mat-label>{{ 'BEVERAGES.FORM.QUANTITY' | translate }}</mat-label>
+                <input matInput type="number" min="0" step="any" formControlName="quantity" />
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="s-unit">
+                <mat-label>{{ 'BEVERAGES.FORM.UNIT' | translate }}</mat-label>
+                <mat-select formControlName="unit">
+                  @for (u of units; track u) {
+                    <mat-option [value]="u">{{ u }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="s-cost">
+                <mat-label>{{ 'BEVERAGES.FORM.UNIT_COST' | translate }}</mat-label>
+                <span matTextPrefix>S/&nbsp;</span>
+                <input matInput type="number" min="0" step="any" formControlName="unitCost" />
+              </mat-form-field>
+              <div class="s-subtotal">{{ rowCost(i) | currency: 'PEN' : 'S/ ' }}</div>
+              <button type="button" mat-icon-button (click)="removeSupply(i)" class="s-remove"
+                      [attr.aria-label]="'BEVERAGES.FORM.REMOVE_SUPPLY' | translate">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          }
+        </div>
+      </section>
+
+      <aside class="card summary">
+        <h2>{{ 'BEVERAGES.FORM.SUMMARY' | translate }}</h2>
+        <dl>
+          <dt>{{ 'BEVERAGES.FORM.PRICE' | translate }}</dt>
+          <dd>{{ (form.value.salePrice || 0) | currency: 'PEN' : 'S/ ' }}</dd>
+          <dt>{{ 'BEVERAGES.TABLE.COST' | translate }}</dt>
+          <dd id="preview-cost">{{ previewCost | currency: 'PEN' : 'S/ ' }}</dd>
+          <dt>{{ 'BEVERAGES.TABLE.MARGIN' | translate }}</dt>
+          <dd id="preview-margin" [class.negative]="previewMargin < 0">
+            {{ previewMargin | currency: 'PEN' : 'S/ ' }} ({{ previewMarginPct | number: '1.1-1' }}%)
+          </dd>
+        </dl>
+        @if (previewMargin < 0) {
+          <p class="warning">{{ 'BEVERAGES.FORM.NEGATIVE_MARGIN' | translate }}</p>
+        }
+        <div class="actions">
+          <button type="button" mat-button (click)="cancel()">{{ 'BEVERAGES.FORM.CANCEL' | translate }}</button>
+          <button type="submit" mat-raised-button class="primary-btn" [disabled]="saving" id="beverage-save">
+            {{ 'BEVERAGES.FORM.SAVE' | translate }}
+          </button>
+        </div>
+      </aside>
+    </form>
+  </div>
+</div>

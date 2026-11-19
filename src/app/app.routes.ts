@@ -34,6 +34,8 @@ import { ViewCalibrationPageComponent } from './calibrations/presentation/views/
 import { AddCalibrationPageComponent } from './calibrations/presentation/views/add-calibration-page/add-calibration-page.component';
 import { EditCalibrationPageComponent } from './calibrations/presentation/views/edit-calibration-page/edit-calibration-page.component';
 import { MoreInfoPageComponent } from './calibrations/presentation/views/more-info-page/more-info-page.component';
+import { BeverageListPageComponent } from './beverages/presentation/views/beverage-list-page/beverage-list-page.component';
+import { BeverageFormPageComponent } from './beverages/presentation/views/beverage-form-page/beverage-form-page.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -78,5 +80,8 @@ export const routes: Routes = [
   { path: 'add-new-calibration', component: AddCalibrationPageComponent, canActivate: [AuthGuard] },
   { path: 'edit-calibration/:id', component: EditCalibrationPageComponent, canActivate: [AuthGuard] },
   { path: 'more-info-calibration/:id', component: MoreInfoPageComponent, canActivate: [AuthGuard] },
+  { path: 'beverages', component: BeverageListPageComponent, canActivate: [AuthGuard] },
+  { path: 'beverages/new', component: BeverageFormPageComponent, canActivate: [AuthGuard] },
+  { path: 'beverages/edit/:id', component: BeverageFormPageComponent, canActivate: [AuthGuard] },
   { path: '**', component: PageNotFoundComponent },
 ];

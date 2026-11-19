@@ -16,6 +16,7 @@ export const environment = {
   ingredientsEndpointPath: '/api/v1/recipes/{recipeId}/ingredients',
   contactUsEndpointPath: '/contact-us',
   calibrationsEndpointPath: '/api/v1/calibrations',
+  beveragesEndpointPath: '/api/v1/beverages',
   coastEndpointPath: '/api/v1/coast-productions',
   inventoryEndpointPath: '/api/v1/inventory-entries',
   productionCostRecordsEndpointPath: '/api/v1/production-cost-records',

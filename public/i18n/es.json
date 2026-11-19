@@ -290,7 +290,8 @@
       "DEFECT_LIBRARY": "Librería de Defectos",
       "ROAST_FLAVOR_CORRELATION": "Correlación Tueste-Sabor",
       "GRIND_CALIBRATION": "Calibración de Molienda",
-      "BREW_RECIPES": "Recetas"
+      "BREW_RECIPES": "Recetas",
+      "BEVERAGES": "Bebidas"
     }
   },
   "TERMS": {
@@ -455,7 +456,8 @@
     "GRIND_CALIBRATION": "Calibración de molienda",
     "BREW_RECIPES": "Bebidas y recetas",
     "RECIPE_VIEW": "Receta",
-    "PORTFOLIO_VIEW": "Portafolio"
+    "PORTFOLIO_VIEW": "Portafolio",
+    "BEVERAGES": "Bebidas"
   },
   "SEARCH": {
     "PLACEHOLDER": "Buscar lote..."
@@ -1821,5 +1823,54 @@
     "AVERAGE_DURATION": "Duración promedio",
     "AVERAGE_RATE": "Ritmo promedio",
     "DURATION_RANGE": "Diferencia de duración"
+  },
+  "BEVERAGES": {
+    "TITLE": "Registro de bebidas",
+    "SUBTITLE": "Insumos, costo y margen de cada bebida de tu carta",
+    "NEW": "Nueva bebida",
+    "NEW_TITLE": "Nueva bebida",
+    "EDIT_TITLE": "Editar bebida",
+    "EDIT": "Editar",
+    "DELETE": "Eliminar",
+    "SEARCH": "Buscar por nombre, categoría o insumo...",
+    "NO_DATA": "Todavía no registraste bebidas. Creá la primera con su precio e insumos.",
+    "NO_RESULTS": "No hay bebidas que coincidan con la búsqueda.",
+    "DELETE_CONFIRMATION": "¿Eliminar la bebida \"{{name}}\"?",
+    "DELETE_SUCCESS": "Bebida eliminada",
+    "CREATE_SUCCESS": "Bebida registrada",
+    "UPDATE_SUCCESS": "Bebida actualizada",
+    "TABLE": {
+      "NAME": "Bebida",
+      "CATEGORY": "Categoría",
+      "PRICE": "Precio de venta",
+      "COST": "Costo",
+      "MARGIN": "Margen",
+      "SUPPLIES": "insumos"
+    },
+    "FORM": {
+      "GENERAL": "Datos de la bebida",
+      "NAME": "Nombre",
+      "CATEGORY": "Categoría",
+      "PRICE": "Precio de venta",
+      "DESCRIPTION": "Descripción (opcional)",
+      "SUPPLIES": "Insumos",
+      "ADD_SUPPLY": "Agregar insumo",
+      "SUPPLY_NAME": "Insumo",
+      "QUANTITY": "Cantidad",
+      "UNIT": "Unidad",
+      "UNIT_COST": "Costo unitario",
+      "REMOVE_SUPPLY": "Quitar insumo",
+      "SUMMARY": "Resumen",
+      "NEGATIVE_MARGIN": "El costo supera el precio de venta: esta bebida da pérdida.",
+      "CANCEL": "Cancelar",
+      "SAVE": "Guardar"
+    },
+    "ERRORS": {
+      "REQUIRED": "Campo obligatorio",
+      "PRICE": "Ingresá un precio mayor a 0",
+      "NO_SUPPLIES": "Agregá al menos un insumo",
+      "LOAD": "No se pudieron cargar las bebidas",
+      "SAVE": "No se pudo guardar la bebida"
+    }
   }
 }

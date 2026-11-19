@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Bebidas">
+  <rect width="120" height="120" rx="16" fill="#e6efe9"/>
+  <path d="M30 44h50v26a20 20 0 0 1-20 20H50a20 20 0 0 1-20-20z" fill="#618985"/>
+  <path d="M80 50h6a10 10 0 0 1 0 20h-6" fill="none" stroke="#618985" stroke-width="6"/>
+  <rect x="24" y="92" width="70" height="6" rx="3" fill="#414535"/>
+  <path d="M46 24c-4 6 4 8 0 14M58 22c-4 6 4 8 0 14M70 24c-4 6 4 8 0 14" fill="none" stroke="#414535" stroke-width="3" stroke-linecap="round"/>
+</svg>
