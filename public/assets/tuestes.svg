@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Tuestes">
+  <rect width="120" height="120" rx="16" fill="#e6efe9"/>
+  <ellipse cx="60" cy="50" rx="30" ry="22" fill="#618985"/>
+  <path d="M36 50c16-12 32 12 48 0" fill="none" stroke="#e6efe9" stroke-width="4" stroke-linecap="round"/>
+  <path d="M42 98c-8-10 6-12 2-20 12 6 12 14 8 20zM64 98c-8-10 6-12 2-20 12 6 12 14 8 20z" fill="#414535"/>
+</svg>

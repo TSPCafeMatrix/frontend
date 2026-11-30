@@ -292,7 +292,9 @@
       "GRIND_CALIBRATION": "Grind Calibration",
       "BREW_RECIPES": "Brew Recipes",
       "BEVERAGES": "Beverages",
-      "BREW_METHODS": "Brew methods"
+      "BREW_METHODS": "Brew methods",
+      "ROAST_SESSIONS": "Roasts",
+      "EFFICIENCY": "Efficiency indicators"
     }
   },
   "TERMS": {
@@ -457,7 +459,9 @@
     "RECIPE_VIEW": "Recipe",
     "PORTFOLIO_VIEW": "Portfolio",
     "BEVERAGES": "Beverages",
-    "BREW_METHODS": "Brew methods"
+    "BREW_METHODS": "Brew methods",
+    "ROAST_SESSIONS": "Roasts",
+    "EFFICIENCY": "Efficiency indicators"
   },
   "SEARCH": {
     "PLACEHOLDER": "Search lot..."
@@ -1925,6 +1929,65 @@
       "WATER_DOSE": "Water must be greater than the coffee dose.",
       "LOAD": "Could not load brew methods",
       "SAVE": "Could not save the brew method"
+    }
+  },
+  "ROAST_SESSIONS": {
+    "TITLE": "Roasts",
+    "SUBTITLE": "Each roast deducts the green lot and creates its roasted lot",
+    "HISTORY": "History",
+    "EMPTY": "No roasts recorded yet",
+    "NO_GREEN_LOTS": "No green lots in stock",
+    "SAVED": "Roast recorded",
+    "ANNUL": "Void",
+    "ANNUL_PROMPT": "Reason for voiding (max. 25 characters)",
+    "ANNULLED": "Roast voided and stock restored",
+    "FORM": {
+      "TITLE": "Record roast",
+      "LOT": "Green lot",
+      "SELECT_LOT": "Select a lot",
+      "PROFILE": "Roast profile",
+      "NO_PROFILE": "No profile",
+      "GREEN_KG": "Green (kg)",
+      "ROASTED_KG": "Roasted (kg)",
+      "DATE": "Date",
+      "SAVE": "Record",
+      "LOSS_PREVIEW": "Weight loss"
+    },
+    "TABLE": {
+      "DATE": "Date",
+      "GREEN_LOT": "Green lot",
+      "ROASTED_LOT": "Roasted lot",
+      "WEIGHTS": "Green → roasted",
+      "LOSS": "Loss",
+      "YIELD": "Yield"
+    },
+    "ERRORS": {
+      "SAVE": "The roast could not be recorded",
+      "ANNUL": "The roast could not be voided",
+      "DECIMALS": "Weights allow at most 2 decimals",
+      "ABOVE_STOCK": "Green weight exceeds the lot stock",
+      "ROASTED_NOT_BELOW_GREEN": "Roasted weight must be below green weight"
+    }
+  },
+  "EFFICIENCY": {
+    "TITLE": "Efficiency indicators",
+    "SUBTITLE": "Green-to-roasted loss and yield, weighted by weight",
+    "FROM": "From",
+    "TO": "To",
+    "APPLY": "Apply",
+    "LOSS": "Loss",
+    "YIELD": "Yield",
+    "GREEN": "Green",
+    "ROASTED": "Roasted",
+    "SESSIONS": "Roasts",
+    "EVOLUTION": "Loss over time",
+    "BY_LOT": "By lot",
+    "LOT": "Lot",
+    "DATE": "Date",
+    "EMPTY": "No roasts in this period",
+    "ERRORS": {
+      "LOAD": "Indicators could not be loaded",
+      "PERIOD": "The start date cannot be after the end date"
     }
   },
   "COST_INDICATORS": {

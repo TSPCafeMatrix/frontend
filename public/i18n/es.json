@@ -292,7 +292,9 @@
       "GRIND_CALIBRATION": "Calibración de Molienda",
       "BREW_RECIPES": "Recetas",
       "BEVERAGES": "Bebidas",
-      "BREW_METHODS": "Métodos de preparación"
+      "BREW_METHODS": "Métodos de preparación",
+      "ROAST_SESSIONS": "Tuestes",
+      "EFFICIENCY": "Indicadores de eficiencia"
     }
   },
   "TERMS": {
@@ -459,7 +461,9 @@
     "RECIPE_VIEW": "Receta",
     "PORTFOLIO_VIEW": "Portafolio",
     "BEVERAGES": "Bebidas",
-    "BREW_METHODS": "Métodos de preparación"
+    "BREW_METHODS": "Métodos de preparación",
+    "ROAST_SESSIONS": "Tuestes",
+    "EFFICIENCY": "Indicadores de eficiencia"
   },
   "SEARCH": {
     "PLACEHOLDER": "Buscar lote..."
@@ -1927,6 +1931,65 @@
       "WATER_DOSE": "El agua debe ser mayor que la dosis de café.",
       "LOAD": "No se pudieron cargar los métodos",
       "SAVE": "No se pudo guardar el método"
+    }
+  },
+  "ROAST_SESSIONS": {
+    "TITLE": "Tuestes",
+    "SUBTITLE": "Cada tueste descuenta el lote verde y crea su lote tostado",
+    "HISTORY": "Historial",
+    "EMPTY": "Todavía no hay tuestes registrados",
+    "NO_GREEN_LOTS": "No hay lotes verdes con stock",
+    "SAVED": "Tueste registrado",
+    "ANNUL": "Anular",
+    "ANNUL_PROMPT": "Motivo de la anulación (máx. 25 caracteres)",
+    "ANNULLED": "Tueste anulado y stock restaurado",
+    "FORM": {
+      "TITLE": "Registrar tueste",
+      "LOT": "Lote verde",
+      "SELECT_LOT": "Seleccionar lote",
+      "PROFILE": "Perfil de tueste",
+      "NO_PROFILE": "Sin perfil",
+      "GREEN_KG": "Verde (kg)",
+      "ROASTED_KG": "Tostado (kg)",
+      "DATE": "Fecha",
+      "SAVE": "Registrar",
+      "LOSS_PREVIEW": "Merma"
+    },
+    "TABLE": {
+      "DATE": "Fecha",
+      "GREEN_LOT": "Lote verde",
+      "ROASTED_LOT": "Lote tostado",
+      "WEIGHTS": "Verde → tostado",
+      "LOSS": "Merma",
+      "YIELD": "Rendimiento"
+    },
+    "ERRORS": {
+      "SAVE": "No se pudo registrar el tueste",
+      "ANNUL": "No se pudo anular el tueste",
+      "DECIMALS": "Los pesos admiten máximo 2 decimales",
+      "ABOVE_STOCK": "El peso verde supera el stock del lote",
+      "ROASTED_NOT_BELOW_GREEN": "El peso tostado debe ser menor al verde"
+    }
+  },
+  "EFFICIENCY": {
+    "TITLE": "Indicadores de eficiencia",
+    "SUBTITLE": "Merma y rendimiento de verde a tostado, ponderados por peso",
+    "FROM": "Desde",
+    "TO": "Hasta",
+    "APPLY": "Aplicar",
+    "LOSS": "Merma",
+    "YIELD": "Rendimiento",
+    "GREEN": "Verde",
+    "ROASTED": "Tostado",
+    "SESSIONS": "Tuestes",
+    "EVOLUTION": "Evolución de la merma",
+    "BY_LOT": "Por lote",
+    "LOT": "Lote",
+    "DATE": "Fecha",
+    "EMPTY": "No hay tuestes en el periodo",
+    "ERRORS": {
+      "LOAD": "No se pudieron cargar los indicadores",
+      "PERIOD": "La fecha inicial no puede ser posterior a la final"
     }
   },
   "COST_INDICATORS": {

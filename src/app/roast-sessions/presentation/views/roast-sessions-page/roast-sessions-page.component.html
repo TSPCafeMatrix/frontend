@@ -1,0 +1,105 @@
+<mat-toolbar color="primary">
+  <app-toolbar />
+</mat-toolbar>
+
+<div class="body">
+  <div class="page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a (click)="goToHome()">{{ 'BREADCRUMB.HOME' | translate }}</a>
+      <span>&gt;</span>
+      <span class="breadcrumb-current">{{ 'BREADCRUMB.ROAST_SESSIONS' | translate }}</span>
+    </nav>
+
+    <h1 class="page-title">{{ 'ROAST_SESSIONS.TITLE' | translate }}</h1>
+    <p class="page-subtitle">{{ 'ROAST_SESSIONS.SUBTITLE' | translate }}</p>
+
+    <form class="card" (ngSubmit)="save()">
+      <h2>{{ 'ROAST_SESSIONS.FORM.TITLE' | translate }}</h2>
+      <div class="fields">
+        <label class="field">
+          {{ 'ROAST_SESSIONS.FORM.LOT' | translate }}
+          <select name="lot" [(ngModel)]="greenLotId" (ngModelChange)="onLotChange()" id="rs-lot">
+            <option [ngValue]="null" disabled>{{ 'ROAST_SESSIONS.FORM.SELECT_LOT' | translate }}</option>
+            @for (lot of greenLots; track lot.id) {
+              <option [ngValue]="lot.id">{{ lot.lot_name }} ({{ lot.weight | number: '1.0-2' }} kg)</option>
+            }
+          </select>
+        </label>
+        <label class="field">
+          {{ 'ROAST_SESSIONS.FORM.PROFILE' | translate }}
+          <select name="profile" [(ngModel)]="roastProfileId" id="rs-profile">
+            <option [ngValue]="null">{{ 'ROAST_SESSIONS.FORM.NO_PROFILE' | translate }}</option>
+            @for (p of lotProfiles; track p.id) {
+              <option [ngValue]="p.id">{{ p.name }}</option>
+            }
+          </select>
+        </label>
+        <label class="field">
+          {{ 'ROAST_SESSIONS.FORM.GREEN_KG' | translate }}
+          <input type="number" name="green" min="0.01" step="0.01" [(ngModel)]="greenKg" id="rs-green" />
+        </label>
+        <label class="field">
+          {{ 'ROAST_SESSIONS.FORM.ROASTED_KG' | translate }}
+          <input type="number" name="roasted" min="0.01" step="0.01" [(ngModel)]="roastedKg" id="rs-roasted" />
+        </label>
+        <label class="field">
+          {{ 'ROAST_SESSIONS.FORM.DATE' | translate }}
+          <input type="date" name="date" [max]="today" [(ngModel)]="roastedOn" id="rs-date" />
+        </label>
+        <button type="submit" class="btn" [disabled]="!canSave" id="rs-save">
+          {{ 'ROAST_SESSIONS.FORM.SAVE' | translate }}
+        </button>
+      </div>
+      @if (lossPreview !== null) {
+        <p>{{ 'ROAST_SESSIONS.FORM.LOSS_PREVIEW' | translate }}: <strong>{{ lossPreview }}%</strong></p>
+      }
+      @if (weightsError; as code) {
+        <p class="message error">{{ 'ROAST_SESSIONS.ERRORS.' + code | translate }}</p>
+      }
+      @if (!loading && greenLots.length === 0) {
+        <p class="empty">{{ 'ROAST_SESSIONS.NO_GREEN_LOTS' | translate }}</p>
+      }
+    </form>
+
+    <section class="card">
+      <h2>{{ 'ROAST_SESSIONS.HISTORY' | translate }}</h2>
+      @if (!loading && sessions.length === 0) {
+        <p class="empty">{{ 'ROAST_SESSIONS.EMPTY' | translate }}</p>
+      }
+      @if (sessions.length > 0) {
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>{{ 'ROAST_SESSIONS.TABLE.DATE' | translate }}</th>
+              <th>{{ 'ROAST_SESSIONS.TABLE.GREEN_LOT' | translate }}</th>
+              <th>{{ 'ROAST_SESSIONS.TABLE.ROASTED_LOT' | translate }}</th>
+              <th>{{ 'ROAST_SESSIONS.TABLE.WEIGHTS' | translate }}</th>
+              <th>{{ 'ROAST_SESSIONS.TABLE.LOSS' | translate }}</th>
+              <th>{{ 'ROAST_SESSIONS.TABLE.YIELD' | translate }}</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (s of sessions; track s.id) {
+              <tr [class.annulled]="s.status === 'anulado'">
+                <td>{{ s.roastedOn }}</td>
+                <td>{{ s.greenLotName ?? '—' }}</td>
+                <td>{{ s.roastedLotName ?? '—' }}</td>
+                <td>{{ s.greenKg | number: '1.0-2' }} → {{ s.roastedKg | number: '1.0-2' }} kg</td>
+                <td>{{ s.lossPercent | number: '1.0-2' }}%</td>
+                <td>{{ s.yieldPercent | number: '1.0-2' }}%</td>
+                <td>
+                  @if (s.status === 'activo') {
+                    <button type="button" class="btn secondary" [disabled]="saving" (click)="annul(s)">
+                      {{ 'ROAST_SESSIONS.ANNUL' | translate }}
+                    </button>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </section>
+  </div>
+</div>

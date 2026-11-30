@@ -1,0 +1,116 @@
+<mat-toolbar color="primary">
+  <app-toolbar />
+</mat-toolbar>
+
+<div class="body">
+  <div class="page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a (click)="goToHome()">{{ 'BREADCRUMB.HOME' | translate }}</a>
+      <span>&gt;</span>
+      <span class="breadcrumb-current">{{ 'BREADCRUMB.EFFICIENCY' | translate }}</span>
+    </nav>
+
+    <h1 class="page-title">{{ 'EFFICIENCY.TITLE' | translate }}</h1>
+    <p class="page-subtitle">{{ 'EFFICIENCY.SUBTITLE' | translate }}</p>
+
+    <form class="card" (ngSubmit)="load()">
+      <div class="fields">
+        <label class="field">
+          {{ 'EFFICIENCY.FROM' | translate }}
+          <input type="date" name="from" [(ngModel)]="from" [max]="to || today" id="ef-from" />
+        </label>
+        <label class="field">
+          {{ 'EFFICIENCY.TO' | translate }}
+          <input type="date" name="to" [(ngModel)]="to" [min]="from" [max]="today" id="ef-to" />
+        </label>
+        <button type="submit" class="btn" [disabled]="loading || invalidPeriod" id="ef-apply">
+          {{ 'EFFICIENCY.APPLY' | translate }}
+        </button>
+      </div>
+      @if (invalidPeriod) {
+        <p class="message error">{{ 'EFFICIENCY.ERRORS.PERIOD' | translate }}</p>
+      }
+      @if (error) {
+        <p class="message error">{{ error }}</p>
+      }
+    </form>
+
+    @if (data; as d) {
+      @if (d.sessionCount === 0) {
+        <p class="card empty">{{ 'EFFICIENCY.EMPTY' | translate }}</p>
+      } @else {
+        <div class="kpis">
+          <div class="kpi"><span>{{ 'EFFICIENCY.LOSS' | translate }}</span><strong id="ef-loss">{{ d.lossPercent | number: '1.0-2' }}%</strong></div>
+          <div class="kpi"><span>{{ 'EFFICIENCY.YIELD' | translate }}</span><strong id="ef-yield">{{ d.yieldPercent | number: '1.0-2' }}%</strong></div>
+          <div class="kpi"><span>{{ 'EFFICIENCY.GREEN' | translate }}</span><strong>{{ d.greenKg | number: '1.0-2' }} kg</strong></div>
+          <div class="kpi"><span>{{ 'EFFICIENCY.ROASTED' | translate }}</span><strong>{{ d.roastedKg | number: '1.0-2' }} kg</strong></div>
+          <div class="kpi"><span>{{ 'EFFICIENCY.SESSIONS' | translate }}</span><strong>{{ d.sessionCount }}</strong></div>
+        </div>
+
+        <section class="card">
+          <h2>{{ 'EFFICIENCY.EVOLUTION' | translate }}</h2>
+          <svg class="chart" [attr.viewBox]="viewBox" role="img" [attr.aria-label]="'EFFICIENCY.EVOLUTION' | translate">
+            <line [attr.x1]="chart.padding" [attr.y1]="baseline" [attr.x2]="chart.width - chart.padding" [attr.y2]="baseline" stroke="#b9c5be" />
+            <polyline [attr.points]="polyline" fill="none" stroke="#618985" stroke-width="3" />
+            @for (p of points; track $index) {
+              <circle [attr.cx]="p.x" [attr.cy]="p.y" r="5" fill="#414535">
+                <title>{{ d.evolution[$index].date }}: {{ d.evolution[$index].lossPercent }}%</title>
+              </circle>
+              <text [attr.x]="p.x" [attr.y]="p.y - 12" text-anchor="middle" font-size="14" fill="#414535">
+                {{ d.evolution[$index].lossPercent }}%
+              </text>
+            }
+          </svg>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>{{ 'EFFICIENCY.DATE' | translate }}</th>
+                <th>{{ 'EFFICIENCY.SESSIONS' | translate }}</th>
+                <th>{{ 'EFFICIENCY.LOSS' | translate }}</th>
+                <th>{{ 'EFFICIENCY.YIELD' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (e of d.evolution; track e.date) {
+                <tr>
+                  <td>{{ e.date }}</td>
+                  <td>{{ e.sessionCount }}</td>
+                  <td>{{ e.lossPercent | number: '1.0-2' }}%</td>
+                  <td>{{ e.yieldPercent | number: '1.0-2' }}%</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <h2>{{ 'EFFICIENCY.BY_LOT' | translate }}</h2>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>{{ 'EFFICIENCY.LOT' | translate }}</th>
+                <th>{{ 'EFFICIENCY.SESSIONS' | translate }}</th>
+                <th>{{ 'EFFICIENCY.GREEN' | translate }}</th>
+                <th>{{ 'EFFICIENCY.ROASTED' | translate }}</th>
+                <th>{{ 'EFFICIENCY.LOSS' | translate }}</th>
+                <th>{{ 'EFFICIENCY.YIELD' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (l of d.byLot; track $index) {
+                <tr>
+                  <td>{{ l.lotName ?? '—' }}</td>
+                  <td>{{ l.sessionCount }}</td>
+                  <td>{{ l.greenKg | number: '1.0-2' }} kg</td>
+                  <td>{{ l.roastedKg | number: '1.0-2' }} kg</td>
+                  <td>{{ l.lossPercent | number: '1.0-2' }}%</td>
+                  <td>{{ l.yieldPercent | number: '1.0-2' }}%</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </section>
+      }
+    }
+  </div>
+</div>

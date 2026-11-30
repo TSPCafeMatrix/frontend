@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Eficiencia">
+  <rect width="120" height="120" rx="16" fill="#e6efe9"/>
+  <path d="M28 24v68h66" fill="none" stroke="#414535" stroke-width="5" stroke-linecap="round"/>
+  <path d="M38 44l16 14 14-6 22 24" fill="none" stroke="#618985" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="90" cy="76" r="5" fill="#414535"/>
+</svg>
