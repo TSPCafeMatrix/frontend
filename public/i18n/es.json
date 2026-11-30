@@ -1928,5 +1928,13 @@
       "LOAD": "No se pudieron cargar los métodos",
       "SAVE": "No se pudo guardar el método"
     }
+  },
+  "COST_INDICATORS": {
+    "TOTAL": "Costo total",
+    "PER_KG": "Costo por kg",
+    "PRICE": "Precio sugerido por kg",
+    "MARGIN": "Margen",
+    "DIRECT": "Costos directos",
+    "RECORDS": "Registros"
   }
 }

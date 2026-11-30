@@ -1,0 +1,10 @@
+@for (i of indicators; track i.currency) {
+  <div class="kpis">
+    <div class="kpi"><span>{{ 'COST_INDICATORS.TOTAL' | translate }} ({{ i.currency }})</span><strong>{{ i.totalCost | number: '1.2-2' }}</strong></div>
+    <div class="kpi"><span>{{ 'COST_INDICATORS.PER_KG' | translate }} ({{ i.currency }})</span><strong>{{ i.costPerKg | number: '1.2-2' }}</strong></div>
+    <div class="kpi"><span>{{ 'COST_INDICATORS.PRICE' | translate }} ({{ i.currency }})</span><strong>{{ i.suggestedPrice | number: '1.2-2' }}</strong></div>
+    <div class="kpi"><span>{{ 'COST_INDICATORS.MARGIN' | translate }}</span><strong>{{ i.marginPercent | number: '1.0-1' }}%</strong></div>
+    <div class="kpi"><span>{{ 'COST_INDICATORS.DIRECT' | translate }}</span><strong>{{ i.directPercent | number: '1.0-1' }}%</strong></div>
+    <div class="kpi"><span>{{ 'COST_INDICATORS.RECORDS' | translate }}</span><strong>{{ i.recordCount }}</strong></div>
+  </div>
+}

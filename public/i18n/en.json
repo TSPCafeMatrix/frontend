@@ -1926,5 +1926,13 @@
       "LOAD": "Could not load brew methods",
       "SAVE": "Could not save the brew method"
     }
+  },
+  "COST_INDICATORS": {
+    "TOTAL": "Total cost",
+    "PER_KG": "Cost per kg",
+    "PRICE": "Suggested price per kg",
+    "MARGIN": "Margin",
+    "DIRECT": "Direct costs",
+    "RECORDS": "Records"
   }
 }

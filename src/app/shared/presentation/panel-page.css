@@ -1,0 +1,166 @@
+.body {
+  background-color: #f8f7f2;
+  min-height: calc(100vh - 64px);
+}
+
+.page {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 15px;
+  margin: 0 0 1.25rem;
+  color: #4a5a54;
+}
+
+.breadcrumb a {
+  color: #4a5a54;
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.breadcrumb-current {
+  font-weight: 600;
+  color: #414535;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 2rem;
+  color: #414535;
+}
+
+.page-subtitle {
+  margin: 0.25rem 0 1.5rem;
+  color: #4a5a54;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+}
+
+.card h2 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  color: #414535;
+}
+
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 180px;
+  color: #4a5a54;
+  font-size: 14px;
+}
+
+.field input,
+.field select {
+  padding: 0.6rem;
+  border: 1px solid #b9c5be;
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+  color: #414535;
+}
+
+.btn {
+  background: #414535;
+  color: #fff;
+  border: 0;
+  border-radius: 20px;
+  padding: 0.65rem 1.4rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn.secondary {
+  background: #e6efe9;
+  color: #2d3a36;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.kpi {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  padding: 1rem 1.25rem;
+}
+
+.kpi span {
+  display: block;
+  color: #4a5a54;
+  font-size: 14px;
+}
+
+.kpi strong {
+  font-size: 1.6rem;
+  color: #414535;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #414535;
+}
+
+.data-table th {
+  background: #618985;
+  color: #fff;
+  text-align: left;
+  padding: 0.7rem;
+}
+
+.data-table td {
+  padding: 0.7rem;
+  border-bottom: 1px solid #e3e8e4;
+}
+
+.data-table tr.annulled td {
+  color: #6b7a74;
+  text-decoration: line-through;
+}
+
+.message {
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  margin: 1rem 0 0;
+}
+
+.message.error {
+  background: #fdecea;
+  color: #c62828;
+}
+
+.empty {
+  color: #4a5a54;
+}

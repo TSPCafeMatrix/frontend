@@ -13,6 +13,7 @@ import type {
   ProductionCostCalculation,
   ProductionCostCurrency,
 } from '../../../domain/model/production-cost.entity';
+import { CostIndicatorsComponent } from '../cost-indicators/cost-indicators.component';
 import { getUserFacingApiMessage } from '../../../../shared/infrastructure/api-error-message';
 
 /** Claves i18n de motivos predefinidos de anulación. */
@@ -33,7 +34,7 @@ const REASON_MAX_LENGTH = 25;
 @Component({
   selector: 'app-cost-records-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslateModule],
+  imports: [CommonModule, FormsModule, TranslateModule, CostIndicatorsComponent],
   templateUrl: './cost-records-list.component.html',
   styleUrls: ['./cost-records-list.component.css'],
 })

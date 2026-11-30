@@ -38,6 +38,7 @@ import { BeverageListPageComponent } from './beverages/presentation/views/bevera
 import { BeverageFormPageComponent } from './beverages/presentation/views/beverage-form-page/beverage-form-page.component';
 import { BrewMethodListPageComponent } from './brew-methods/presentation/views/brew-method-list-page/brew-method-list-page.component';
 import { BrewMethodFormPageComponent } from './brew-methods/presentation/views/brew-method-form-page/brew-method-form-page.component';
+import { ProductionCostPageComponent } from './cost-management/presentation/views/production-cost-management/production-cost-management.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -88,5 +89,6 @@ export const routes: Routes = [
   { path: 'brew-methods', component: BrewMethodListPageComponent, canActivate: [AuthGuard] },
   { path: 'brew-methods/new', component: BrewMethodFormPageComponent, canActivate: [AuthGuard] },
   { path: 'brew-methods/edit/:id', component: BrewMethodFormPageComponent, canActivate: [AuthGuard] },
+  { path: 'production-cost-management', component: ProductionCostPageComponent, canActivate: [AuthGuard] },
   { path: '**', component: PageNotFoundComponent },
 ];

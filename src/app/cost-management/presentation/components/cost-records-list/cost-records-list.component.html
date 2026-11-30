@@ -1,6 +1,8 @@
 <div class="cost-records-container">
   <div *ngIf="error" class="error-message">{{ error }}</div>
 
+  <app-cost-indicators [records]="records"></app-cost-indicators>
+
   <div class="search-container">
     <div class="search-box">
       <input
