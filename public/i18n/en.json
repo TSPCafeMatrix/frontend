@@ -294,7 +294,8 @@
       "BEVERAGES": "Beverages",
       "BREW_METHODS": "Brew methods",
       "ROAST_SESSIONS": "Roasts",
-      "EFFICIENCY": "Efficiency indicators"
+      "EFFICIENCY": "Efficiency indicators",
+      "LOT_REPORTS": "Lot reports"
     }
   },
   "TERMS": {
@@ -461,7 +462,8 @@
     "BEVERAGES": "Beverages",
     "BREW_METHODS": "Brew methods",
     "ROAST_SESSIONS": "Roasts",
-    "EFFICIENCY": "Efficiency indicators"
+    "EFFICIENCY": "Efficiency indicators",
+    "LOT_REPORTS": "Lot reports"
   },
   "SEARCH": {
     "PLACEHOLDER": "Search lot..."
@@ -1988,6 +1990,45 @@
     "ERRORS": {
       "LOAD": "Indicators could not be loaded",
       "PERIOD": "The start date cannot be after the end date"
+    }
+  },
+  "LOT_REPORTS": {
+    "TITLE": "Lot reports",
+    "SUBTITLE": "Consolidated costs, inventory and quality",
+    "SELECT_LOT": "Lot",
+    "GENERATE": "Generate report",
+    "EXPORT_CSV": "Export CSV",
+    "PRINT": "Print",
+    "COSTS": "Costs",
+    "NO_COSTS": "No costs recorded",
+    "CURRENCY": "Currency",
+    "RECORDS": "Records",
+    "ROASTED_LOTS": "Roasted lots produced",
+    "SOURCE_COSTS_HINT": "Green coffee costs are in the source lot report.",
+    "FIELDS": {
+      "LOT": "Lot",
+      "COFFEE_TYPE": "Coffee type",
+      "ORIGIN": "Origin",
+      "SUPPLIER": "Supplier",
+      "STATUS": "Status",
+      "STATUS_GREEN": "Green",
+      "STATUS_ROASTED": "Roasted",
+      "STOCK_ORIGINAL": "Initial stock (kg)",
+      "STOCK_AVAILABLE": "Available stock (kg)",
+      "STOCK_ROASTED": "Roasted available (kg)",
+      "STOCK_CONSUMED": "Consumed (kg)",
+      "COST_TOTAL": "Total cost",
+      "COST_PER_KG": "Cost per kg",
+      "CUPPING_SESSIONS": "Cuppings",
+      "CUPPING_SCORE": "Cupping score (0-10)",
+      "ROAST_SESSIONS": "Roasts",
+      "ROAST_LOSS": "Loss (%)",
+      "ROAST_YIELD": "Yield (%)",
+      "SOURCE_LOT": "Source lot",
+      "ROASTED_LOT": "Roasted lot (kg)"
+    },
+    "ERRORS": {
+      "LOAD": "The report could not be generated"
     }
   },
   "STOCK_OVERVIEW": {

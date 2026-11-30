@@ -294,7 +294,8 @@
       "BEVERAGES": "Bebidas",
       "BREW_METHODS": "Métodos de preparación",
       "ROAST_SESSIONS": "Tuestes",
-      "EFFICIENCY": "Indicadores de eficiencia"
+      "EFFICIENCY": "Indicadores de eficiencia",
+      "LOT_REPORTS": "Reportes por lote"
     }
   },
   "TERMS": {
@@ -463,7 +464,8 @@
     "BEVERAGES": "Bebidas",
     "BREW_METHODS": "Métodos de preparación",
     "ROAST_SESSIONS": "Tuestes",
-    "EFFICIENCY": "Indicadores de eficiencia"
+    "EFFICIENCY": "Indicadores de eficiencia",
+    "LOT_REPORTS": "Reportes por lote"
   },
   "SEARCH": {
     "PLACEHOLDER": "Buscar lote..."
@@ -1990,6 +1992,45 @@
     "ERRORS": {
       "LOAD": "No se pudieron cargar los indicadores",
       "PERIOD": "La fecha inicial no puede ser posterior a la final"
+    }
+  },
+  "LOT_REPORTS": {
+    "TITLE": "Reportes por lote",
+    "SUBTITLE": "Costos, inventario y calidad consolidados",
+    "SELECT_LOT": "Lote",
+    "GENERATE": "Generar reporte",
+    "EXPORT_CSV": "Exportar CSV",
+    "PRINT": "Imprimir",
+    "COSTS": "Costos",
+    "NO_COSTS": "Sin costos registrados",
+    "CURRENCY": "Moneda",
+    "RECORDS": "Registros",
+    "ROASTED_LOTS": "Lotes tostados producidos",
+    "SOURCE_COSTS_HINT": "Los costos del café verde están en el reporte del lote de origen.",
+    "FIELDS": {
+      "LOT": "Lote",
+      "COFFEE_TYPE": "Tipo de café",
+      "ORIGIN": "Origen",
+      "SUPPLIER": "Proveedor",
+      "STATUS": "Estado",
+      "STATUS_GREEN": "Verde",
+      "STATUS_ROASTED": "Tostado",
+      "STOCK_ORIGINAL": "Stock inicial (kg)",
+      "STOCK_AVAILABLE": "Stock disponible (kg)",
+      "STOCK_ROASTED": "Tostado disponible (kg)",
+      "STOCK_CONSUMED": "Consumido (kg)",
+      "COST_TOTAL": "Costo total",
+      "COST_PER_KG": "Costo por kg",
+      "CUPPING_SESSIONS": "Catas",
+      "CUPPING_SCORE": "Puntaje de cata (0-10)",
+      "ROAST_SESSIONS": "Tuestes",
+      "ROAST_LOSS": "Merma (%)",
+      "ROAST_YIELD": "Rendimiento (%)",
+      "SOURCE_LOT": "Lote de origen",
+      "ROASTED_LOT": "Lote tostado (kg)"
+    },
+    "ERRORS": {
+      "LOAD": "No se pudo generar el reporte"
     }
   },
   "STOCK_OVERVIEW": {

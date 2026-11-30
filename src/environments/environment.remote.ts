@@ -19,6 +19,7 @@ export const environment = {
   beveragesEndpointPath: '/api/v1/beverages',
   brewMethodsEndpointPath: '/api/v1/brew-methods',
   roastSessionsEndpointPath: '/api/v1/roast-sessions',
+  lotReportsEndpointPath: '/api/v1/lot-reports',
   coastEndpointPath: '/api/v1/coast-productions',
   inventoryEndpointPath: '/api/v1/inventory-entries',
   productionCostRecordsEndpointPath: '/api/v1/production-cost-records',

@@ -1,0 +1,102 @@
+<mat-toolbar color="primary">
+  <app-toolbar />
+</mat-toolbar>
+
+<div class="body">
+  <div class="page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a (click)="goToHome()">{{ 'BREADCRUMB.HOME' | translate }}</a>
+      <span>&gt;</span>
+      <span class="breadcrumb-current">{{ 'BREADCRUMB.LOT_REPORTS' | translate }}</span>
+    </nav>
+
+    <h1 class="page-title">{{ 'LOT_REPORTS.TITLE' | translate }}</h1>
+    <p class="page-subtitle">{{ 'LOT_REPORTS.SUBTITLE' | translate }}</p>
+
+    <form class="card no-print" (ngSubmit)="generate()">
+      <div class="fields">
+        <label class="field">
+          {{ 'LOT_REPORTS.SELECT_LOT' | translate }}
+          <select name="lot" [(ngModel)]="lotId" id="lr-lot">
+            <option [ngValue]="null" disabled>—</option>
+            @for (lot of lots; track lot.id) {
+              <option [ngValue]="lot.id">{{ lot.lot_name }}</option>
+            }
+          </select>
+        </label>
+        <button type="submit" class="btn" [disabled]="lotId === null || loading" id="lr-generate">
+          {{ 'LOT_REPORTS.GENERATE' | translate }}
+        </button>
+        @if (report) {
+          <button type="button" class="btn secondary" (click)="exportCsv()" id="lr-csv">
+            {{ 'LOT_REPORTS.EXPORT_CSV' | translate }}
+          </button>
+          <button type="button" class="btn secondary" (click)="print()" id="lr-print">
+            {{ 'LOT_REPORTS.PRINT' | translate }}
+          </button>
+        }
+      </div>
+      @if (error) {
+        <p class="message error">{{ error }}</p>
+      }
+    </form>
+
+    @if (report; as r) {
+      <section class="card">
+        <h2>{{ r.lotName }} · {{ 'LOT_REPORTS.FIELDS.STATUS_' + r.status.toUpperCase() | translate }}</h2>
+        <p>{{ r.coffeeType }} · {{ r.origin }} · {{ r.supplierName }}</p>
+        @if (r.sourceLot; as source) {
+          <p>{{ 'LOT_REPORTS.FIELDS.SOURCE_LOT' | translate }}: <strong>{{ source.lotName }}</strong></p>
+          <p class="empty">{{ 'LOT_REPORTS.SOURCE_COSTS_HINT' | translate }}</p>
+        }
+      </section>
+
+      <div class="kpis">
+        <div class="kpi"><span>{{ 'LOT_REPORTS.FIELDS.STOCK_AVAILABLE' | translate }}</span><strong id="lr-stock">{{ r.stock.availableKg | number: '1.0-2' }}</strong></div>
+        <div class="kpi"><span>{{ 'LOT_REPORTS.FIELDS.STOCK_ROASTED' | translate }}</span><strong>{{ r.stock.roastedAvailableKg | number: '1.0-2' }}</strong></div>
+        <div class="kpi"><span>{{ 'LOT_REPORTS.FIELDS.STOCK_CONSUMED' | translate }}</span><strong>{{ r.stock.consumedKg | number: '1.0-2' }}</strong></div>
+        <div class="kpi"><span>{{ 'LOT_REPORTS.FIELDS.CUPPING_SCORE' | translate }}</span><strong id="lr-score">{{ (r.cupping.score | number: '1.0-2') ?? '—' }}</strong></div>
+        <div class="kpi"><span>{{ 'LOT_REPORTS.FIELDS.ROAST_LOSS' | translate }}</span><strong>{{ (r.roasting.lossPercent | number: '1.0-2') ?? '—' }}</strong></div>
+      </div>
+
+      <section class="card">
+        <h2>{{ 'LOT_REPORTS.COSTS' | translate }}</h2>
+        @if (r.costs.length === 0) {
+          <p class="empty">{{ 'LOT_REPORTS.NO_COSTS' | translate }}</p>
+        } @else {
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>{{ 'LOT_REPORTS.CURRENCY' | translate }}</th>
+                <th>{{ 'LOT_REPORTS.RECORDS' | translate }}</th>
+                <th>{{ 'LOT_REPORTS.FIELDS.COST_TOTAL' | translate }}</th>
+                <th>{{ 'LOT_REPORTS.FIELDS.COST_PER_KG' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (c of r.costs; track c.currency) {
+                <tr>
+                  <td>{{ c.currency }}</td>
+                  <td>{{ c.recordCount }}</td>
+                  <td>{{ c.totalCost | number: '1.2-2' }}</td>
+                  <td>{{ c.costPerKg | number: '1.2-2' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+      </section>
+
+      @if (r.roastedLots.length > 0) {
+        <section class="card">
+          <h2>{{ 'LOT_REPORTS.ROASTED_LOTS' | translate }}</h2>
+          <ul>
+            @for (l of r.roastedLots; track l.lotId) {
+              <li>{{ l.lotName }}: {{ l.availableKg | number: '1.0-2' }} kg</li>
+            }
+          </ul>
+        </section>
+      }
+    }
+  </div>
+</div>

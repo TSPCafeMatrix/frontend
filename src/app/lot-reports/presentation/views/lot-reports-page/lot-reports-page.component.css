@@ -1,0 +1,7 @@
+@media print {
+  .no-print,
+  .breadcrumb,
+  mat-toolbar {
+    display: none;
+  }
+}
