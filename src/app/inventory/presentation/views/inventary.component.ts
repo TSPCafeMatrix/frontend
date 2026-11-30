@@ -21,6 +21,10 @@ import { forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { InventoryEntry } from '../../domain/model/inventory-entry.entity';
 import { Router } from '@angular/router';
+import { isLowStock } from '../../domain/model/stock-alerts';
+import { RoastSessionsApi } from '../../../roast-sessions/application/roast-sessions.api';
+import { RoastSession } from '../../../roast-sessions/domain/model/roast-session.entity';
+import { StockOverviewComponent } from '../components/stock-overview/stock-overview.component';
 
 interface CoffeeTypeMetrics {
   totalKg: number;
@@ -50,7 +54,8 @@ interface CoffeeStatusData {
     ToolbarComponent,
     TranslateModule,
     MatToolbar,
-    ConsumptionTableComponent
+    ConsumptionTableComponent,
+    StockOverviewComponent,
   ],
   templateUrl: './inventary.component.html',
   styleUrl: './inventary.component.css'
@@ -86,12 +91,14 @@ export class InventaryComponent implements OnInit {
   lots: CoffeeLot[] = [];
   suppliers: Supplier[] = [];
   consumptionEntries: InventoryEntry[] = [];
+  roastSessions: RoastSession[] = [];
   loading = false;
   error: string | null = null;
 
   constructor(
     private dialog: MatDialog,
     private inventoryApi: InventoryApi,
+    private roastSessionsApi: RoastSessionsApi,
     private coffeeLotApi: CoffeeLotApi,
     private authService: AuthService,
     private supplierApi: SupplierApi,
@@ -140,12 +147,19 @@ export class InventaryComponent implements OnInit {
           console.error('Error loading consumption entries:', err);
           return of([]);
         })
+      ),
+      roastSessions: this.roastSessionsApi.getAll().pipe(
+        catchError(err => {
+          console.error('Error loading roast sessions:', err);
+          return of([]);
+        })
       )
     }).subscribe({
       next: (data) => {
         this.lots = data.lots;
         this.suppliers = data.suppliers.filter((supplier: Supplier) => Number(supplier.userId) === userId);
         this.consumptionEntries = data.consumptionEntries;
+        this.roastSessions = data.roastSessions;
         this.calculateMetrics();
         this.loading = false;
         this.error = null;
@@ -180,8 +194,6 @@ export class InventaryComponent implements OnInit {
     const statusLots = this.lots.filter(
       (lot) => this.isActiveLot(lot) && this.normalizeLotStatus(lot.status) === statusKey,
     );
-    const statusTotalKg = statusLots.reduce((sum, lot) => sum + this.lotWeightKg(lot), 0);
-    const threshold = statusTotalKg * 0.3;
 
     InventaryComponent.COFFEE_TYPES_CANONICAL.forEach((type) => {
       const typeLots = statusLots.filter(
@@ -193,10 +205,8 @@ export class InventaryComponent implements OnInit {
       );
       const typeSuppliers = new Set(typeLots.map((lot) => lot.supplier_id)).size;
 
-      const stockStatus: 'low' | 'adequate' =
-        remainingKg <= 0 || (statusTotalKg > 0 && remainingKg < threshold)
-          ? 'low'
-          : 'adequate';
+      const originalKg = typeLots.reduce((sum, lot) => sum + Number(lot.original_weight), 0);
+      const stockStatus: 'low' | 'adequate' = isLowStock(remainingKg, originalKg) ? 'low' : 'adequate';
 
       const key = InventaryComponent.TYPE_TO_DATA_KEY[type];
       if (key) {

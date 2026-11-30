@@ -1990,6 +1990,15 @@
       "PERIOD": "The start date cannot be after the end date"
     }
   },
+  "STOCK_OVERVIEW": {
+    "ALERTS": "Stock alerts",
+    "NO_ALERTS": "No alerts",
+    "LOW": "Low stock",
+    "OUT": "Out of stock",
+    "MOVEMENTS": "Green-to-roasted movements",
+    "NO_MOVEMENTS": "No roasts recorded",
+    "REGISTER": "Record roast"
+  },
   "COST_INDICATORS": {
     "TOTAL": "Total cost",
     "PER_KG": "Cost per kg",

@@ -120,6 +120,8 @@
     </mat-card>
   </div>
 
+  <app-stock-overview *ngIf="!loading" [lots]="lots" [sessions]="roastSessions"></app-stock-overview>
+
   <app-consumption-table 
     [consumptionEntries]="consumptionEntries"
     [lots]="lots">

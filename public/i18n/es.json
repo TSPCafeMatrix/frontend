@@ -1992,6 +1992,15 @@
       "PERIOD": "La fecha inicial no puede ser posterior a la final"
     }
   },
+  "STOCK_OVERVIEW": {
+    "ALERTS": "Alertas de stock",
+    "NO_ALERTS": "Sin alertas",
+    "LOW": "Stock bajo",
+    "OUT": "Agotado",
+    "MOVEMENTS": "Movimientos de verde a tostado",
+    "NO_MOVEMENTS": "Sin tuestes registrados",
+    "REGISTER": "Registrar tueste"
+  },
   "COST_INDICATORS": {
     "TOTAL": "Costo total",
     "PER_KG": "Costo por kg",

@@ -1,0 +1,39 @@
+<section class="card">
+  <h2>{{ 'STOCK_OVERVIEW.ALERTS' | translate }}</h2>
+  @if (alerts.length === 0) {
+    <p class="empty">{{ 'STOCK_OVERVIEW.NO_ALERTS' | translate }}</p>
+  }
+  @for (a of alerts; track a.lotId) {
+    <p class="message error">
+      <strong>{{ 'STOCK_OVERVIEW.' + a.level | translate }}</strong>
+      · {{ a.lotName }} · {{ a.availableKg | number: '1.0-2' }} kg
+    </p>
+  }
+</section>
+
+<section class="card">
+  <h2>{{ 'STOCK_OVERVIEW.MOVEMENTS' | translate }}</h2>
+  @if (movements.length === 0) {
+    <p class="empty">{{ 'STOCK_OVERVIEW.NO_MOVEMENTS' | translate }}</p>
+  } @else {
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>{{ 'ROAST_SESSIONS.TABLE.DATE' | translate }}</th>
+          <th>{{ 'ROAST_SESSIONS.TABLE.GREEN_LOT' | translate }}</th>
+          <th>{{ 'ROAST_SESSIONS.TABLE.ROASTED_LOT' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (m of movements; track m.id) {
+          <tr>
+            <td>{{ m.roastedOn }}</td>
+            <td>{{ m.greenLotName ?? '—' }}: −{{ m.greenKg | number: '1.0-2' }} kg</td>
+            <td>{{ m.roastedLotName ?? '—' }}: +{{ m.roastedKg | number: '1.0-2' }} kg</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+  <p><a routerLink="/roast-sessions">{{ 'STOCK_OVERVIEW.REGISTER' | translate }}</a></p>
+</section>

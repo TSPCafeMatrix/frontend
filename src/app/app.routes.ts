@@ -40,6 +40,7 @@ import { BrewMethodListPageComponent } from './brew-methods/presentation/views/b
 import { BrewMethodFormPageComponent } from './brew-methods/presentation/views/brew-method-form-page/brew-method-form-page.component';
 import { RoastSessionsPageComponent } from './roast-sessions/presentation/views/roast-sessions-page/roast-sessions-page.component';
 import { EfficiencyPageComponent } from './roast-sessions/presentation/views/efficiency-page/efficiency-page.component';
+import { InventaryComponent } from './inventory/presentation/views/inventary.component';
 import { ProductionCostPageComponent } from './cost-management/presentation/views/production-cost-management/production-cost-management.component';
 
 export const routes: Routes = [
@@ -91,6 +92,7 @@ export const routes: Routes = [
   { path: 'brew-methods', component: BrewMethodListPageComponent, canActivate: [AuthGuard] },
   { path: 'brew-methods/new', component: BrewMethodFormPageComponent, canActivate: [AuthGuard] },
   { path: 'brew-methods/edit/:id', component: BrewMethodFormPageComponent, canActivate: [AuthGuard] },
+  { path: 'inventory', component: InventaryComponent, canActivate: [AuthGuard] },
   { path: 'production-cost-management', component: ProductionCostPageComponent, canActivate: [AuthGuard] },
   { path: 'roast-sessions', component: RoastSessionsPageComponent, canActivate: [AuthGuard] },
   { path: 'efficiency', component: EfficiencyPageComponent, canActivate: [AuthGuard] },
